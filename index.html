@@ -19,7 +19,7 @@
   <meta property="og:image:height" content="628" />
   <meta property="og:image:alt" content="Kristofer Tsai, UCLA Mechanical Engineering. Engineering, research and data analytics." />
   <meta name="twitter:card" content="summary_large_image" />
-  <link rel="stylesheet" href="style.css?v=20261229" />
+  <link rel="stylesheet" href="style.css?v=20261229-tabs" />
 </head>
 <body id="top">
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -38,11 +38,9 @@
       </button>
 
       <ul class="nav-links" id="primary-navigation">
+        <li><a href="#about">About</a></li>
         <li><a href="#experience">Experience</a></li>
         <li><a href="#projects">Research</a></li>
-        <li><a href="#f1-strategy">F1 Strategy</a></li>
-        <li><a href="#bfr">Telemetry</a></li>
-        <li><a href="#about">About</a></li>
         <li><a href="#skills">Skills</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
@@ -54,7 +52,7 @@
       <div class="hero-content">
         <p class="eyebrow">Engineering · Research · Data Analytics</p>
         <h1 id="hero-title">Kristofer Tsai</h1>
-        <p class="hero-subtitle">UCLA Mechanical Engineering <span>June 2028</span></p>
+        <p class="hero-subtitle">Mechanical Engineering at UCLA</p>
         <p class="hero-copy">
           At GovTech Singapore, I wrote an AI playbook used by 5+ government agencies.
           At UCLA, I’ve analysed <a href="reports/dating-apps-analysis.html">50,000+ consumer reviews</a>
@@ -76,6 +74,93 @@
       </div>
     </section>
 
+    <section id="about" class="section" aria-labelledby="about-title">
+      <div class="section-heading">
+        <h2 id="about-title">About Me</h2>
+      </div>
+      <div class="about-layout">
+        <div class="about-bio">
+          <p>
+            I grew up in Singapore. After two years of National Service in the Singapore Armed
+            Forces, I moved to Los Angeles to study mechanical engineering at UCLA.
+          </p>
+          <p>
+            I like the part of engineering where you work out why a measurement doesn’t quite
+            match what you expected. That curiosity is also what draws me to research and data
+            analysis outside engineering.
+          </p>
+          <p>
+            Take golf. I know how much easier my next shot feels after a long drive. I wanted to
+            see how much of that advantage <a href="reports/golf-distance-analysis.html">shows up in the PGA Tour data</a>.
+            I find myself asking similar questions about recent form in basketball and race strategy in Formula 1.
+          </p>
+          <p>
+            I play golf and tennis, follow motorsport and enjoy investing in equities. With Bruin
+            Auto Club, I help organise canyon drives along Angeles Crest Highway and Mulholland Highway.
+          </p>
+        </div>
+        <div class="about-copy">
+          <table class="about-table" aria-label="Education, background and campus involvement">
+            <tbody>
+              <tr>
+                <th scope="row">University</th>
+                <td>University of California, Los Angeles</td>
+              </tr>
+              <tr>
+                <th scope="row">Degree</th>
+                <td>B.S. Mechanical Engineering</td>
+              </tr>
+              <tr>
+                <th scope="row">Expected graduation</th>
+                <td>June 2028</td>
+              </tr>
+              <tr>
+                <th scope="row">Cumulative GPA</th>
+                <td>3.65/4.00</td>
+              </tr>
+              <tr>
+                <th scope="row">Hometown</th>
+                <td>Singapore</td>
+              </tr>
+              <tr>
+                <th scope="row">Languages</th>
+                <td>English and Mandarin (fluent)</td>
+              </tr>
+              <tr>
+                <th scope="row">Selected coursework</th>
+                <td>
+                  <ul class="about-list">
+                    <li>Statistics</li>
+                    <li>Linear Algebra</li>
+                    <li>Multivariable Calculus</li>
+                    <li>Engineering Thermodynamics</li>
+                    <li>Dynamics</li>
+                    <li>Fluid Mechanics</li>
+                    <li>Engineering Mathematics</li>
+                  </ul>
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">Campus involvement</th>
+                <td>
+                  <ul class="about-list">
+                    <li>Bruin Formula Racing</li>
+                    <li>DataRes</li>
+                    <li>Bruin Sports Analytics</li>
+                    <li>UCLA Club Golf</li>
+                    <li>UCLA Club Tennis</li>
+                    <li>Bruin Auto Club</li>
+                    <li>BRVINO Wine Club</li>
+                    <li>Intramural Football (Soccer)</li>
+                  </ul>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
     <section id="experience" class="section" aria-labelledby="experience-title">
       <div class="section-heading">
         <h2 id="experience-title">Experience</h2>
@@ -94,16 +179,17 @@
           <p class="card-kicker">Vehicle Dynamics Analyst · Mar 2026 – Present</p>
           <h3>Bruin Formula Racing</h3>
           <p>
-            I established a telemetry baseline across 347 channels and roughly 29,000 records.
+            I established a <a href="#bfr">telemetry baseline</a> across 347 channels and roughly 29,000 records.
             After checking sensor reliability and correcting the sign of the torque readings, I measured
             a mean absolute error of 0.17 Nm between requested torque and inverter feedback.
           </p>
         </article>
         <article class="card">
           <p class="card-kicker">Data Analyst · Jan–Mar 2025</p>
-          <h3>DataRes</h3>
+          <h3>DataRes at UCLA</h3>
           <p>
-            I used Python and VADER sentiment analysis to compare 50,000+ reviews of Tinder,
+            I used Python and VADER sentiment analysis to compare
+            <a href="reports/dating-apps-analysis.html">50,000+ reviews</a> of Tinder,
             Hinge and Bumble. Reliability stood out in Tinder reviews, while Bumble users
             questioned subscription prices and value for money.
           </p>
@@ -125,7 +211,7 @@
 
     <section id="projects" class="section f1-strategy-shell" aria-labelledby="projects-title">
       <div class="section-heading">
-        <h2 id="projects-title">Selected research</h2>
+        <h2 id="projects-title">Selected Research</h2>
       </div>
       <a
         id="bahrain"
@@ -176,286 +262,151 @@
             decoding="async"
             alt="Scatterplot comparing adjusted Bahrain 2024 FP2 constructor pace with adjusted, traffic-filtered race pace, including a line of perfect agreement."
           />
-          <figcaption>Predicted and observed pace gaps relative to the field median</figcaption>
+          <figcaption>Predicted and estimated race pace gaps relative to the field median</figcaption>
         </figure>
       </a>
 
-      <div class="card-grid project-grid">
-        <a id="project-dating-apps" class="project-card" href="reports/dating-apps-analysis.html" aria-labelledby="dating-title">
-          <div class="project-body">
-            <div class="card-kicker">Consumer research · DataRes</div>
-            <h3 id="dating-title">How do reviews differ across dating apps?</h3>
-            <p>Our team compared review sentiment across three apps and examined profile engagement in a separate dataset.</p>
-            <p class="project-result">Hinge and Bumble had more positive than negative reviews. On Tinder, negative reviews held a slight lead.</p>
-            <div class="tool-row">
-              <span>Python</span><span>VADER</span><span>Text analysis</span>
-            </div>
-            <span class="link-row" aria-hidden="true"><span class="project-card-cta">Read the report</span></span>
-          </div>
-        </a>
-
-        <a id="project-golf-distance" class="project-card" href="reports/golf-distance-analysis.html" aria-labelledby="golf-title">
-          <div class="project-body">
-            <div class="card-kicker">Golf · Bruin Sports Analytics</div>
-            <h3 id="golf-title">How much does a longer drive matter?</h3>
-            <p>I tested the relationship between driving distance and PGA Championship points, then repeated the regression without outliers.</p>
-            <p class="project-result">Distance explained 4% of the variation in points. After filtering, that fell to 2% and the p-value rose from 0.005 to 0.062.</p>
-            <div class="tool-row">
-              <span>Linear regression</span><span>Sensitivity analysis</span>
-            </div>
-            <span class="link-row" aria-hidden="true"><span class="project-card-cta">Read the article</span></span>
-          </div>
-        </a>
-
-        <a id="project-nba-outcome" class="project-card" href="reports/nba-outcome-prediction.html" aria-labelledby="nba-title">
-          <div class="project-body">
-            <div class="card-kicker">Basketball · Mentored research</div>
-            <h3 id="nba-title">Can recent form predict an NBA win?</h3>
-            <p>With guidance from a rideOS engineer, I tested six classifiers on 1,219 NBA games using three different windows of recent form.</p>
-            <p class="project-result">A J48 decision tree using three previous results scored best, with an F-score of 0.610 in 10-fold cross-validation.</p>
-            <div class="tool-row">
-              <span>WEKA</span><span>Model comparison</span>
-            </div>
-            <span class="link-row" aria-hidden="true"><span class="project-card-cta">Read the report</span></span>
-          </div>
-        </a>
-      </div>
-    </section>
-
-    <section id="f1-strategy" class="section f1-strategy-section" aria-labelledby="f1-strategy-title">
-      <div class="f1-strategy-shell">
-        <div class="f1-strategy-intro">
-          <div>
-            <p class="eyebrow">Independent research · Public timing data</p>
-            <h2 id="f1-strategy-title">Formula 1 strategy</h2>
-            <p>
-              These three retrospective studies reconstruct pit decisions from the timing data.
-              I compare what happened with what an alternative strategy would have required.
-            </p>
-          </div>
-          <p class="f1-strategy-disclaimer">
-            Personal research<br />Not affiliated with Formula 1 or any Formula 1 team
-          </p>
+      <div class="research-browser">
+        <div class="research-tabs" role="group" aria-label="Research categories">
+          <a id="tab-analytics" href="#analytics">Analytics &amp; Research</a>
+          <a id="tab-f1" href="#f1-strategy">Formula 1 Strategy</a>
+          <a id="tab-vehicle" href="#bfr">Vehicle Dynamics</a>
         </div>
 
-        <div class="f1-study-grid">
-          <a
-            class="f1-study-card"
-            href="reports/f1-singapore-2023-strategy.html"
-            aria-label="View the Singapore 2023 Formula 1 strategy case study"
-          >
-            <div class="f1-study-topline">
-              <span class="f1-study-eyebrow">Retrospective</span>
-              <span class="f1-study-index">Singapore 2023</span>
-            </div>
-            <div class="f1-study-body">
-              <div>
-                <h3>Could Mercedes recover the time lost in the pits?</h3>
-                <p>
-                  Mercedes needed to gain 0.98–1.14 seconds per lap. Both drivers beat that target in
-                  clear air, but catching the leaders left them with a harder problem in traffic.
-                </p>
-              </div>
-              <ul class="f1-study-tags" aria-label="Case study topics">
-                <li>Tyre strategy</li>
-                <li>Virtual Safety Car</li>
-                <li>Break-even analysis</li>
-                <li>DRS defence</li>
-              </ul>
-            </div>
-            <span class="f1-study-cta" aria-hidden="true">Read the study <span>&rarr;</span></span>
-          </a>
+        <div class="research-panels">
+          <div id="analytics" class="research-panel">
+            <div class="card-grid project-grid">
+              <a id="project-dating-apps" class="project-card" href="reports/dating-apps-analysis.html" aria-labelledby="dating-title">
+                <div class="project-body">
+                  <div class="card-kicker">Consumer research · DataRes</div>
+                  <h3 id="dating-title">How do reviews differ across dating apps?</h3>
+                  <p>Our team compared review sentiment across three apps and examined profile engagement in a separate dataset.</p>
+                  <p class="project-result">Hinge and Bumble had more positive than negative reviews. On Tinder, negative reviews held a slight lead.</p>
+                  <div class="tool-row">
+                    <span>Python</span><span>VADER</span><span>Text analysis</span>
+                  </div>
+                  <span class="link-row" aria-hidden="true"><span class="project-card-cta">Read the report</span></span>
+                </div>
+              </a>
 
-          <a
-            class="f1-study-card"
-            href="reports/f1-brazil-2024-strategy.html"
-            aria-label="View the Brazil 2024 Formula 1 strategy case study"
-          >
-            <div class="f1-study-topline">
-              <span class="f1-study-eyebrow">Retrospective</span>
-              <span class="f1-study-index">Brazil 2024</span>
-            </div>
-            <div class="f1-study-body">
-              <div>
-                <h3>How did Verstappen win from 17th?</h3>
-                <p>
-                  Staying out before the red flag protected second place. After the restart, Verstappen
-                  was 0.70–0.97 seconds per lap quicker than the drivers I compared him with.
-                </p>
-              </div>
-              <ul class="f1-study-tags" aria-label="Case study topics">
-                <li>Wet-weather strategy</li>
-                <li>Red flag</li>
-                <li>Counterfactual analysis</li>
-                <li>Race pace</li>
-              </ul>
-            </div>
-            <span class="f1-study-cta" aria-hidden="true">Read the study <span>&rarr;</span></span>
-          </a>
+              <a id="project-golf-distance" class="project-card" href="reports/golf-distance-analysis.html" aria-labelledby="golf-title">
+                <div class="project-body">
+                  <div class="card-kicker">Golf · Bruin Sports Analytics</div>
+                  <h3 id="golf-title">How much does a longer drive matter?</h3>
+                  <p>I tested the relationship between driving distance and PGA Championship points, then repeated the regression without outliers.</p>
+                  <p class="project-result">Distance explained 4% of the variation in points. After filtering, that fell to 2% and the p-value rose from 0.005 to 0.062.</p>
+                  <div class="tool-row">
+                    <span>Linear regression</span><span>Sensitivity analysis</span>
+                  </div>
+                  <span class="link-row" aria-hidden="true"><span class="project-card-cta">Read the article</span></span>
+                </div>
+              </a>
 
-          <a
-            class="f1-study-card"
-            href="reports/f1-france-2021-strategy.html"
-            aria-label="View the France 2021 Formula 1 strategy case study"
-          >
-            <div class="f1-study-topline">
-              <span class="f1-study-eyebrow">Retrospective</span>
-              <span class="f1-study-index">France 2021</span>
+              <a id="project-nba-outcome" class="project-card" href="reports/nba-outcome-prediction.html" aria-labelledby="nba-title">
+                <div class="project-body">
+                  <div class="card-kicker">Basketball · Mentored research</div>
+                  <h3 id="nba-title">Can recent form predict an NBA win?</h3>
+                  <p>With guidance from a rideOS engineer, I tested six classifiers on 1,219 NBA games using three different windows of recent form.</p>
+                  <p class="project-result">A J48 decision tree using three previous results scored best, with an F-score of 0.610 in 10-fold cross-validation.</p>
+                  <div class="tool-row">
+                    <span>WEKA</span><span>Model comparison</span>
+                  </div>
+                  <span class="link-row" aria-hidden="true"><span class="project-card-cta">Read the report</span></span>
+                </div>
+              </a>
             </div>
-            <div class="f1-study-body">
-              <div>
-                <h3>Was the second stop worth the risk?</h3>
-                <p>
-                  Verstappen erased an 18.2-second deficit. I tested how much tyre degradation
-                  would have made staying out a losing strategy.
-                </p>
-              </div>
-              <ul class="f1-study-tags" aria-label="Case study topics">
-                <li>Two-stop strategy</li>
-                <li>Tyre degradation</li>
-                <li>Catch-rate analysis</li>
-                <li>Counterfactual analysis</li>
-              </ul>
-            </div>
-            <span class="f1-study-cta" aria-hidden="true">Read the study <span>&rarr;</span></span>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <section id="bfr" class="section bfr-section" aria-labelledby="bfr-title">
-      <div class="bfr-intro-card">
-        <div>
-          <h2 id="bfr-title">Bruin Formula Racing</h2>
-          <p class="bfr-intro-subtitle">Vehicle dynamics and telemetry</p>
-          <p>
-            Our test log contained gaps, implausible readings and conflicting sign conventions.
-            These studies show how I decided which channels to keep, then used them to check motor
-            response and heating during a short run.
-          </p>
-        </div>
-        <div class="bfr-intro-metrics" role="group" aria-label="Telemetry audit summary">
-          <span>UCLA Formula SAE</span>
-          <strong>6 June 2026</strong>
-          <span>Test session</span>
-        </div>
-      </div>
-
-      <div class="bfr-panel-grid">
-        <a class="bfr-panel bfr-panel-feature bfr-panel-link" href="reports/bfr-raw-logs-telemetry.html" aria-label="View the From Raw Logs to Usable Telemetry case study">
-          <div class="bfr-panel-topline">
-            <span class="status-tag status-usable">Telemetry Validation</span>
-            <span class="bfr-panel-index">01</span>
           </div>
-          <h3>From Raw Logs to Usable Telemetry</h3>
-          <p>
-            I excluded unreliable GPS and wheel-speed readings. Inverter and battery signals still
-            supported an analysis of the powertrain.
-          </p>
-          <div class="bfr-signal-row" role="group" aria-label="Signal status summary">
-            <span class="status-tag status-usable">Usable</span>
-            <span class="status-tag status-caution">Caution</span>
-            <span class="status-tag status-excluded">Excluded</span>
-          </div>
-          <span class="link-row" aria-hidden="true">
-            <span class="bfr-panel-cta">Read the study</span>
-          </span>
-        </a>
 
-        <a
-          class="bfr-panel bfr-panel-link"
-          href="reports/bfr-motor-torque-response.html"
-          aria-label="View the Motor Torque Response and Operating Behaviour case study"
-        >
-          <div class="bfr-panel-topline">
-            <span class="status-tag status-complete">Torque Analysis</span>
-            <span class="bfr-panel-index">02</span>
+          <div id="f1-strategy" class="research-panel">
+            <div class="research-context">
+              <p id="f1-strategy-title">
+                I used public timing data to reconstruct three Formula 1 pit decisions and test what
+                an alternative strategy would have required.
+              </p>
+              <p class="research-detail">Independent retrospective research<br />Not affiliated with Formula 1 or any team</p>
+            </div>
+            <div class="card-grid project-grid">
+              <a id="f1-singapore-2023" class="project-card" href="reports/f1-singapore-2023-strategy.html" aria-labelledby="f1-singapore-2023-race f1-singapore-2023-title">
+                <div class="project-body">
+                  <div class="card-kicker" id="f1-singapore-2023-race">Singapore 2023</div>
+                  <h3 id="f1-singapore-2023-title">Could Mercedes recover the time lost in the pits?</h3>
+                  <p>Mercedes needed to gain 0.98–1.14 seconds per lap. Both drivers beat that target in clear air, but catching the leaders left them with a harder problem in traffic.</p>
+                  <div class="tool-row">
+                    <span>Tyre strategy</span><span>Virtual Safety Car</span><span>Break-even analysis</span><span>DRS defence</span>
+                  </div>
+                  <span class="link-row" aria-hidden="true"><span class="project-card-cta">Read the study</span></span>
+                </div>
+              </a>
+              <a id="f1-brazil-2024" class="project-card" href="reports/f1-brazil-2024-strategy.html" aria-labelledby="f1-brazil-2024-race f1-brazil-2024-title">
+                <div class="project-body">
+                  <div class="card-kicker" id="f1-brazil-2024-race">Brazil 2024</div>
+                  <h3 id="f1-brazil-2024-title">How did Verstappen win from 17th?</h3>
+                  <p>The pit stops ahead lifted Verstappen from fifth to second. The red flag protected that position. After the final restart, he was 0.70–0.97 seconds per lap faster than the comparison drivers.</p>
+                  <div class="tool-row">
+                    <span>Wet-weather strategy</span><span>Red flag</span><span>Counterfactual analysis</span><span>Race pace</span>
+                  </div>
+                  <span class="link-row" aria-hidden="true"><span class="project-card-cta">Read the study</span></span>
+                </div>
+              </a>
+              <a id="f1-france-2021" class="project-card" href="reports/f1-france-2021-strategy.html" aria-labelledby="f1-france-2021-race f1-france-2021-title">
+                <div class="project-body">
+                  <div class="card-kicker" id="f1-france-2021-race">France 2021</div>
+                  <h3 id="f1-france-2021-title">Was the second stop worth the risk?</h3>
+                  <p>Verstappen erased an 18.2-second deficit. I tested how much pace he could have lost relative to Hamilton and still stayed ahead on a single stop.</p>
+                  <div class="tool-row">
+                    <span>Two-stop strategy</span><span>Tyre degradation</span><span>Catch-rate analysis</span><span>Counterfactual analysis</span>
+                  </div>
+                  <span class="link-row" aria-hidden="true"><span class="project-card-cta">Read the study</span></span>
+                </div>
+              </a>
+            </div>
           </div>
-          <h3>Motor Torque Response &amp; Operating Behaviour</h3>
-          <p>
-            The log recorded opposite signs for torque command and feedback. I corrected the sign
-            and resampled both signals at 10 Hz to compare them directly.
-          </p>
-          <span class="link-row" aria-hidden="true">
-            <span class="bfr-panel-cta">Read the study</span>
-          </span>
-        </a>
 
-        <a
-          class="bfr-panel bfr-panel-link"
-          href="reports/bfr-thermal-response.html"
-          aria-label="View the Thermal Response During Dynamic Running case study"
-        >
-          <div class="bfr-panel-topline">
-            <span class="status-tag status-complete">Thermal Analysis</span>
-            <span class="bfr-panel-index">03</span>
+          <div id="bfr" class="research-panel">
+            <div class="research-context">
+              <p id="bfr-title">
+                Our Bruin Formula Racing test log contained gaps and conflicting sign conventions.
+                I checked which signals I could trust before analysing motor response and heat build-up.
+              </p>
+              <p class="research-detail">UCLA Formula SAE<br />Test session · 6 June 2026</p>
+            </div>
+            <div class="card-grid project-grid">
+              <a id="bfr-raw-logs-telemetry" class="project-card" href="reports/bfr-raw-logs-telemetry.html" aria-labelledby="bfr-raw-logs-telemetry-title">
+                <div class="project-body">
+                  <div class="card-kicker">01 · Telemetry Validation</div>
+                  <h3 id="bfr-raw-logs-telemetry-title">From Raw Logs to Usable Telemetry</h3>
+                  <p>I checked the log for missing or implausible readings to see which signals could support a powertrain analysis.</p>
+                  <dl class="signal-status" aria-label="Examples of signal classifications">
+                    <dt class="status-tag status-usable">Usable</dt>
+                    <dd>Inverter and battery</dd>
+                    <dt class="status-tag status-caution">Caution</dt>
+                    <dd>Tyre sensors</dd>
+                    <dt class="status-tag status-excluded">Excluded</dt>
+                    <dd>GPS and wheel speed</dd>
+                  </dl>
+                  <span class="link-row" aria-hidden="true"><span class="project-card-cta">Read the study</span></span>
+                </div>
+              </a>
+              <a id="bfr-motor-torque-response" class="project-card" href="reports/bfr-motor-torque-response.html" aria-labelledby="bfr-motor-torque-response-title">
+                <div class="project-body">
+                  <div class="card-kicker">02 · Torque Analysis</div>
+                  <h3 id="bfr-motor-torque-response-title">Motor Torque Response &amp; Operating Behaviour</h3>
+                  <p>Torque command and feedback had opposite signs. I corrected the sign and resampled both signals at 10 Hz.</p>
+                  <p class="project-result">Inverter feedback closely tracked the requested torque from low loads up to the recorded peak of 95.5 Nm.</p>
+                  <span class="link-row" aria-hidden="true"><span class="project-card-cta">Read the study</span></span>
+                </div>
+              </a>
+              <a id="bfr-thermal-response" class="project-card" href="reports/bfr-thermal-response.html" aria-labelledby="bfr-thermal-response-title">
+                <div class="project-body">
+                  <div class="card-kicker">03 · Thermal Analysis</div>
+                  <h3 id="bfr-thermal-response-title">Thermal Response During Dynamic Running</h3>
+                  <p>I compared how quickly the inverter, battery and coolant warmed up during 93.6 seconds of driving.</p>
+                  <p class="project-result">The inverter hot spot rose 3.10°C above its starting temperature. Coolant peaked just 0.70°C above its starting point.</p>
+                  <span class="link-row" aria-hidden="true"><span class="project-card-cta">Read the study</span></span>
+                </div>
+              </a>
+            </div>
           </div>
-          <h3>Thermal Response During Dynamic Running</h3>
-          <p>
-            Over 93.6 seconds, the inverter hot spot rose 3.10°C above its starting temperature.
-            Coolant peaked just 0.70°C above its starting point.
-          </p>
-          <span class="link-row" aria-hidden="true">
-            <span class="bfr-panel-cta">Read the study</span>
-          </span>
-        </a>
-      </div>
-    </section>
-
-    <section id="about" class="section" aria-labelledby="about-title">
-      <div class="section-heading">
-        <h2 id="about-title">About me</h2>
-      </div>
-      <div class="about-layout">
-        <div class="about-bio">
-          <p>
-            I’m from Singapore. After two years of National Service, I moved to Los Angeles to study
-            mechanical engineering at UCLA.
-          </p>
-          <p>
-            A long drive can leave me a much easier approach shot on the golf course. I wanted to know
-            how much of that advantage
-            <a href="reports/golf-distance-analysis.html">shows up in the PGA Tour data</a>.
-          </p>
-          <p>
-            I play golf and tennis at UCLA, follow basketball and organise drives along Angeles Crest Highway
-            with Bruin Auto Club.
-          </p>
-        </div>
-        <div class="about-copy">
-          <table class="about-table">
-            <caption>Education and languages</caption>
-            <tbody>
-              <tr>
-                <th scope="row">University</th>
-                <td>University of California, Los Angeles</td>
-              </tr>
-              <tr>
-                <th scope="row">Degree</th>
-                <td>BS in Mechanical Engineering</td>
-              </tr>
-              <tr>
-                <th scope="row">Expected graduation</th>
-                <td>June 2028</td>
-              </tr>
-              <tr>
-                <th scope="row">Coursework</th>
-                <td>
-                  <ul class="about-list">
-                    <li>Statistics</li>
-                    <li>Linear Algebra</li>
-                    <li>Engineering Thermodynamics</li>
-                    <li>Dynamics</li>
-                    <li>Fluid Mechanics</li>
-                  </ul>
-                </td>
-              </tr>
-              <tr>
-                <th scope="row">Languages</th>
-                <td>Fluent in English and Mandarin</td>
-              </tr>
-            </tbody>
-          </table>
         </div>
       </div>
     </section>
@@ -466,7 +417,7 @@
       </div>
       <div class="skills-grid">
         <article class="skill-card">
-          <h3>Data analysis</h3>
+          <h3>Data Analysis</h3>
           <ul class="skill-tags">
             <li>Python, pandas and NumPy</li>
             <li>SQL</li>
@@ -475,8 +426,9 @@
           </ul>
         </article>
         <article class="skill-card">
-          <h3>Research methods</h3>
+          <h3>Research Methods</h3>
           <ul class="skill-tags">
+            <li>Statistical modelling</li>
             <li>Linear and robust regression</li>
             <li>Hypothesis testing</li>
             <li>Cross-validation</li>
@@ -493,13 +445,34 @@
           </ul>
         </article>
         <article class="skill-card">
-          <h3>Code &amp; tools</h3>
+          <h3>Code &amp; Tools</h3>
           <ul class="skill-tags">
             <li>C++ and R</li>
             <li>Git and GitHub</li>
             <li>FastF1 and OpenF1</li>
             <li>WEKA</li>
           </ul>
+        </article>
+        <article class="skill-card outside-card">
+          <h3>Outside Engineering</h3>
+          <dl class="interests">
+            <div>
+              <dt>Golf</dt>
+              <dd>UCLA Club Golf</dd>
+            </div>
+            <div>
+              <dt>Tennis</dt>
+              <dd>UCLA Club Tennis</dd>
+            </div>
+            <div>
+              <dt>Motorsport &amp; high-performance driving</dt>
+              <dd>Spa-Francorchamps, Nürburgring Nordschleife and Buttonwillow Raceway Park</dd>
+            </div>
+            <div>
+              <dt>Other interests</dt>
+              <dd>Equity investing, Formula 1, basketball and automotive culture</dd>
+            </div>
+          </dl>
         </article>
       </div>
     </section>
@@ -531,7 +504,7 @@
     <a href="#top">Back to top</a>
   </footer>
 
-  <script src="script.js?v=20261229"></script>
+  <script src="script.js?v=20261229-tabs"></script>
 </body>
 </html>
 

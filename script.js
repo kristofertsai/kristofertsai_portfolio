@@ -2,6 +2,80 @@
 const year = document.querySelector('#year');
 if (year) year.textContent = new Date().getFullYear();
 
+// Without JavaScript the category links jump to three fully expanded groups.
+const tabList = document.querySelector('.research-tabs');
+if (tabList && 'inert' in HTMLElement.prototype) {
+  const tabs = [...tabList.querySelectorAll('a')];
+  const panels = tabs.map(tab => document.getElementById(tab.hash.slice(1)));
+
+  function selectTab(index) {
+    if (tabs[index].getAttribute('aria-selected') === 'true') return;
+    tabs.forEach((tab, i) => {
+      const selected = i === index;
+      tab.setAttribute('aria-selected', String(selected));
+      tab.tabIndex = selected ? 0 : -1;
+      panels[i].inert = !selected;
+    });
+    tabList.style.setProperty('--selected', index);
+  }
+
+  function followFragment() {
+    const target = document.getElementById(location.hash.slice(1));
+    const panel = target?.closest('.research-panel');
+    if (panel) {
+      const wasHidden = panel.inert;
+      selectTab(panels.indexOf(panel));
+      // A narrow viewport may have had no layout box for the browser to scroll to.
+      if (wasHidden) target.scrollIntoView({ block: 'start' });
+    } else if (!location.hash || target?.closest('#projects')) {
+      selectTab(Math.max(0, tabs.indexOf(target)));
+    }
+  }
+
+  function chooseTab(index) {
+    const tab = tabs[index];
+    selectTab(index);
+    if (location.hash !== tab.hash) history.pushState(null, '', tab.hash);
+    const top = panels[index].getBoundingClientRect().top;
+    if (top < tabList.getBoundingClientRect().bottom || top > window.innerHeight - 180) {
+      panels[index].scrollIntoView({ block: 'start' });
+    }
+  }
+
+  tabs.forEach((tab, index) => {
+    const panel = panels[index];
+    tab.setAttribute('role', 'tab');
+    tab.setAttribute('aria-controls', panel.id);
+    panel.setAttribute('role', 'tabpanel');
+    panel.setAttribute('aria-labelledby', tab.id);
+
+    tab.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      chooseTab(index);
+    });
+    tab.addEventListener('keydown', event => {
+      const keys = {
+        ArrowLeft: (index + tabs.length - 1) % tabs.length,
+        ArrowRight: (index + 1) % tabs.length,
+        Home: 0,
+        End: tabs.length - 1,
+        ' ': index
+      };
+      const next = keys[event.key];
+      if (next === undefined || event.altKey || event.metaKey || event.ctrlKey) return;
+      event.preventDefault();
+      tabs[next].focus({ preventScroll: true });
+      chooseTab(next);
+    });
+  });
+
+  tabList.setAttribute('role', 'tablist');
+  selectTab(0);
+  followFragment();
+  window.addEventListener('hashchange', followFragment);
+}
+
 const navToggle = document.querySelector('.nav-toggle');
 const navLinks = document.querySelector('#primary-navigation');
 
