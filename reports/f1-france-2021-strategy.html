@@ -4,24 +4,34 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="icon" href="../images/favicon.svg" type="image/svg+xml" />
-  <meta
-    name="description"
-    content="A data-led analysis of Red Bull’s second-stop strategy at the 2021 French Grand Prix, measuring Verstappen’s catch rate, tyre offset and one-stop alternatives."
-  />
-  <title>France 2021: When Did Verstappen’s Second Stop Become the Winning Strategy? | Kristofer Tsai</title>
-  <link rel="stylesheet" href="../style.css?v=20260722-france-case" />
+  <title>France 2021 | Testing Red Bull’s Second Stop | Kristofer Tsai</title>
+  <meta name="description" content="A comparison of one and two stops for Verstappen in France, using tyre degradation and the pace needed to catch Hamilton." />
+  <meta name="author" content="Kristofer Tsai" />
+  <link rel="canonical" href="https://kristofertsai.com/reports/f1-france-2021-strategy.html" />
+  <meta property="og:locale" content="en_GB" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Kristofer Tsai" />
+  <meta property="og:url" content="https://kristofertsai.com/reports/f1-france-2021-strategy.html" />
+  <meta property="og:title" content="France 2021 | Testing Red Bull’s Second Stop | Kristofer Tsai" />
+  <meta property="og:description" content="A comparison of one and two stops for Verstappen in France, using tyre degradation and the pace needed to catch Hamilton." />
+  <meta property="og:image" content="https://kristofertsai.com/images/kristofer-tsai-preview.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="628" />
+  <meta property="og:image:alt" content="Kristofer Tsai, UCLA Mechanical Engineering. Engineering, research and data analytics." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="../style.css?v=20261229" />
 </head>
-<body class="report-page f1-case-page strategy-case-page france-case-page">
+<body id="top" class="report-page f1-case-page strategy-case-page france-case-page">
   <a class="skip-link" href="#strategy-content">Skip to case study</a>
 
-  <header class="site-header" id="top">
+  <header class="site-header">
     <nav class="nav" aria-label="Case study navigation">
       <a class="brand" href="../index.html#top" aria-label="Kristofer Tsai home">
-        <span class="brand-mark">KT</span>
+        <span class="brand-mark" aria-hidden="true">KT</span>
         <span class="brand-text">Kristofer Tsai</span>
       </a>
       <ul class="nav-links report-nav-links strategy-nav-links">
-        <li><a href="../index.html#f1-strategy">F1 Strategy Analysis</a></li>
+        <li><a href="../index.html#f1-strategy">F1 Strategy</a></li>
         <li><a href="f1-brazil-2024-strategy.html">Brazil 2024</a></li>
         <li><a href="../index.html#contact">Contact</a></li>
       </ul>
@@ -30,7 +40,7 @@
 
   <main id="strategy-content">
     <section class="report-hero section strategy-hero" aria-labelledby="strategy-title">
-      <a class="back-link strategy-back-link" href="../index.html#f1-strategy">← Back to F1 Strategy Analysis</a>
+      <a class="back-link strategy-back-link" href="../index.html#f1-strategy">← Back to F1 strategy</a>
       <p class="eyebrow">F1 STRATEGY ANALYSIS · CASE 03 · FRANCE 2021</p>
       <h1 id="strategy-title">France 2021: When Did Verstappen&rsquo;s Second Stop Become the Winning Strategy?</h1>
       <p class="hero-subtitle strategy-hero-subtitle">
@@ -38,13 +48,13 @@
         he was more than 18 seconds behind Lewis Hamilton, but had a substantial offset in tyre compound and age for
         the final 20 laps. This study reconstructs the required catch rate and tests the principal alternatives.
       </p>
-      <aside class="strategy-research-question" aria-labelledby="strategy-question-label">
+      <div role="note" class="strategy-research-question" aria-labelledby="strategy-question-label">
         <p class="eyebrow" id="strategy-question-label">Research question</p>
         <p>
           Did the advantage provided by the fresher medium tyres justify surrendering the lead, and was the second stop
           genuinely necessary to win?
         </p>
-      </aside>
+      </div>
       <p class="strategy-disclaimer" role="note">
         Independent analysis using publicly available data. Not affiliated with Formula 1 or any Formula 1 team.
       </p>
@@ -134,7 +144,7 @@
           </div>
         </dl>
 
-        <aside class="strategy-pair-summary" aria-labelledby="strategy-break-even-outcome-title">
+        <div role="note" class="strategy-pair-summary" aria-labelledby="strategy-break-even-outcome-title">
           <div>
             <p class="eyebrow">Observed outcome</p>
             <h3 id="strategy-break-even-outcome-title">The recovery cleared the required trajectory</h3>
@@ -149,7 +159,7 @@
               <dd>~2.9 seconds ahead</dd>
             </div>
           </dl>
-        </aside>
+        </div>
 
         <figure class="strategy-figure">
           <a
@@ -177,14 +187,14 @@
           </figcaption>
         </figure>
 
-        <aside class="strategy-caveat" aria-labelledby="strategy-break-even-caveat-title">
+        <div role="note" class="strategy-caveat" aria-labelledby="strategy-break-even-caveat-title">
           <p class="eyebrow">Interpretation boundary</p>
           <h3 id="strategy-break-even-caveat-title">Drawing level is not the same as guaranteeing a pass</h3>
           <p>
             The 0.91 s/lap threshold is an arithmetic gap-closure rate. Traffic, overtaking difficulty and changing
             pace can still prevent a theoretical recovery from becoming a race-winning overtake.
           </p>
-        </aside>
+        </div>
       </section>
 
       <section class="strategy-panel strategy-tyre-offset" aria-labelledby="strategy-tyre-offset-title">
@@ -198,7 +208,7 @@
           advantage narrowed later but remained positive.
         </p>
 
-        <aside class="strategy-pair-summary" aria-labelledby="strategy-tyre-age-title">
+        <div role="note" class="strategy-pair-summary" aria-labelledby="strategy-tyre-age-title">
           <div>
             <p class="eyebrow">Tyre age at Lap 34</p>
             <h3 id="strategy-tyre-age-title">A ten-lap tyre-age offset</h3>
@@ -213,7 +223,7 @@
               <dd>15 laps old</dd>
             </div>
           </dl>
-        </aside>
+        </div>
 
         <h3 class="strategy-subheading" id="strategy-chase-phases-title">Observed phase averages</h3>
         <div class="strategy-pace-grid" aria-labelledby="strategy-chase-phases-title">
@@ -273,14 +283,14 @@
           </figcaption>
         </figure>
 
-        <aside class="strategy-caveat strategy-caveat--key" aria-labelledby="strategy-pace-caveat-title">
+        <div role="note" class="strategy-caveat strategy-caveat--key" aria-labelledby="strategy-pace-caveat-title">
           <p class="eyebrow">Pace attribution</p>
           <h3 id="strategy-pace-caveat-title">The measured difference is not a tyre-only effect</h3>
           <p>
             The same-lap comparison reduces shared fuel-burn and track-evolution effects, but it cannot isolate the
             effects of car pace, driver performance, traffic, racecraft or changing race conditions.
           </p>
-        </aside>
+        </div>
       </section>
 
       <section class="strategy-panel strategy-mercedes-response" aria-labelledby="strategy-mercedes-response-title">
@@ -310,7 +320,7 @@
           </div>
         </dl>
 
-        <aside class="strategy-caveat" aria-labelledby="strategy-mercedes-caveat-title">
+        <div role="note" class="strategy-caveat" aria-labelledby="strategy-mercedes-caveat-title">
           <p class="eyebrow">What the model can say</p>
           <h3 id="strategy-mercedes-caveat-title">A successful response was uncertain but not impossible</h3>
           <p>
@@ -318,7 +328,7 @@
             sensitivity does not establish what tyre sets Mercedes had available and does not account for car-specific
             pit-cycle costs, out-lap performance, traffic, overtaking difficulty or the pace either car would have produced.
           </p>
-        </aside>
+        </div>
       </section>
 
       <section class="strategy-panel strategy-stay-out" aria-labelledby="strategy-stay-out-title">
@@ -395,7 +405,7 @@
           </figcaption>
         </figure>
 
-        <aside class="strategy-caveat strategy-caveat--key" aria-labelledby="strategy-stay-out-caveat-title">
+        <div role="note" class="strategy-caveat strategy-caveat--key" aria-labelledby="strategy-stay-out-caveat-title">
           <p class="eyebrow">Evidence boundary</p>
           <h3 id="strategy-stay-out-caveat-title">A plausible alternative is not a certain result</h3>
           <p>
@@ -403,7 +413,7 @@
             out a plausible winning scenario under several constant-pace assumptions, but they cannot reveal how his
             hard tyres would have degraded or how tyre temperatures, traffic and defensive racing might have affected the outcome.
           </p>
-        </aside>
+        </div>
       </section>
 
       <section class="strategy-panel strategy-verdict" aria-labelledby="strategy-verdict-title">
@@ -481,10 +491,13 @@
       </section>
 
       <nav class="strategy-footer-nav" aria-label="Case study footer navigation">
-        <a class="back-link strategy-back-link" href="../index.html#f1-strategy">← Back to F1 Strategy Analysis</a>
+        <a class="back-link strategy-back-link" href="../index.html#f1-strategy">← Back to F1 strategy</a>
         <div class="strategy-footer-case-links">
           <a class="back-link strategy-back-link strategy-footer-case-link" href="f1-brazil-2024-strategy.html">
-            ← Previous case: Brazil 2024
+            ← Previous · Brazil 2024
+          </a>
+          <a class="back-link strategy-back-link strategy-footer-case-link" href="f1-bahrain-2024-fp2-race-pace.html">
+            Next · Bahrain 2024 →
           </a>
         </div>
       </nav>
@@ -496,6 +509,6 @@
     <a href="#top">Back to top</a>
   </footer>
 
-  <script src="../script.js?v=20260718-site-cleanup"></script>
+  <script src="../script.js?v=20261229"></script>
 </body>
 </html>

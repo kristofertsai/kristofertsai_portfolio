@@ -4,24 +4,34 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="icon" href="../images/favicon.svg" type="image/svg+xml" />
-  <meta
-    name="description"
-    content="A data-led analysis of Max Verstappen’s P17-to-P1 victory in Brazil 2024, separating on-track recovery, pit strategy, red-flag benefit and post-restart race pace."
-  />
-  <title>Brazil 2024 F1 Strategy Analysis | Kristofer Tsai</title>
-  <link rel="stylesheet" href="../style.css?v=20260722-france-case" />
+  <title>Brazil 2024 | Verstappen’s Recovery from 17th | Kristofer Tsai</title>
+  <meta name="description" content="What took Verstappen from 17th to first in Brazil? A reconstruction of his early recovery, the red flag and his pace after the restart." />
+  <meta name="author" content="Kristofer Tsai" />
+  <link rel="canonical" href="https://kristofertsai.com/reports/f1-brazil-2024-strategy.html" />
+  <meta property="og:locale" content="en_GB" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Kristofer Tsai" />
+  <meta property="og:url" content="https://kristofertsai.com/reports/f1-brazil-2024-strategy.html" />
+  <meta property="og:title" content="Brazil 2024 | Verstappen’s Recovery from 17th | Kristofer Tsai" />
+  <meta property="og:description" content="What took Verstappen from 17th to first in Brazil? A reconstruction of his early recovery, the red flag and his pace after the restart." />
+  <meta property="og:image" content="https://kristofertsai.com/images/kristofer-tsai-preview.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="628" />
+  <meta property="og:image:alt" content="Kristofer Tsai, UCLA Mechanical Engineering. Engineering, research and data analytics." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="../style.css?v=20261229" />
 </head>
-<body class="report-page f1-case-page strategy-case-page brazil-case-page">
+<body id="top" class="report-page f1-case-page strategy-case-page brazil-case-page">
   <a class="skip-link" href="#strategy-content">Skip to case study</a>
 
-  <header class="site-header" id="top">
+  <header class="site-header">
     <nav class="nav" aria-label="Case study navigation">
       <a class="brand" href="../index.html#top" aria-label="Kristofer Tsai home">
-        <span class="brand-mark">KT</span>
+        <span class="brand-mark" aria-hidden="true">KT</span>
         <span class="brand-text">Kristofer Tsai</span>
       </a>
       <ul class="nav-links report-nav-links strategy-nav-links">
-        <li><a href="../index.html#f1-strategy">F1 Strategy Analysis</a></li>
+        <li><a href="../index.html#f1-strategy">F1 Strategy</a></li>
         <li><a href="f1-singapore-2023-strategy.html">Singapore 2023</a></li>
         <li><a href="../index.html#contact">Contact</a></li>
       </ul>
@@ -30,7 +40,7 @@
 
   <main id="strategy-content">
     <section class="report-hero section strategy-hero" aria-labelledby="strategy-title">
-      <a class="back-link strategy-back-link" href="../index.html#f1-strategy">← Back to F1 Strategy Analysis</a>
+      <a class="back-link strategy-back-link" href="../index.html#f1-strategy">← Back to F1 strategy</a>
       <p class="eyebrow">F1 STRATEGY ANALYSIS · CASE 02 · BRAZIL 2024</p>
       <h1 id="strategy-title">Brazil 2024: Recovery, Strategy and Conversion</h1>
       <p class="hero-subtitle strategy-hero-subtitle">
@@ -38,10 +48,10 @@
         separates the contribution of his opening recovery, the Lap 28 pit decisions, the subsequent red flag and his
         pace after the final restart.
       </p>
-      <aside class="strategy-research-question" aria-labelledby="strategy-question-label">
+      <div role="note" class="strategy-research-question" aria-labelledby="strategy-question-label">
         <p class="eyebrow" id="strategy-question-label">Research question</p>
-        <p>How much of Max Verstappen&rsquo;s P17-to-P1 victory came from on-track recovery, strategic positioning and the red flag?</p>
-      </aside>
+        <p>How much ground had Verstappen already made up before the pit stops and the red flag?</p>
+      </div>
       <p class="strategy-disclaimer" role="note">
         Independent analysis using publicly available data. Not affiliated with Formula 1 or any Formula 1 team.
       </p>
@@ -60,13 +70,13 @@
           <h2 id="strategy-summary-title">The result in four measures</h2>
         </div>
         <p class="strategy-lead">
-          Verstappen created most of the recovery on track, gained race-winning position during the Lap 28 pit split,
-          then converted that opportunity with the strongest pace after the final restart.
+          Verstappen had already reached fifth when his rivals’ pit stops lifted him to second. The red flag
+          allowed him to change tyres while keeping that position. He took the lead after the final restart.
         </p>
         <dl class="strategy-summary-grid">
           <div class="strategy-summary-card">
-            <dt>On-track recovery before the VSC</dt>
-            <dd>P17 → P5<span>Twelve positions gained before the central strategic sequence.</span></dd>
+            <dt>Early recovery</dt>
+            <dd>P17 → P5<span>Net gain of twelve places before the Virtual Safety Car (VSC).</span></dd>
           </div>
           <div class="strategy-summary-card">
             <dt>Gain when leading rivals stopped</dt>
@@ -89,9 +99,9 @@
           <h2 id="strategy-reconstruction-title">The Recovery Was Already Underway</h2>
         </div>
         <p class="strategy-lead">
-          Verstappen gained six positions on the opening lap, moving from P17 to P11. He then gained another six
-          positions through the wet-weather opening phase, reaching P5 before the Virtual Safety Car on Lap 28.
-          Twelve of his sixteen total positions had therefore been gained before the central strategic sequence.
+          Verstappen started from P17, ended the opening lap in P11 and reached P5 before the Lap 28 VSC.
+          These are net changes in position. They include gaps on the starting grid and places gained when
+          rivals pitted, as well as overtakes.
         </p>
 
         <ul class="strategy-event-grid" aria-label="Key race events">
@@ -100,7 +110,7 @@
           <li><strong>Lap 28</strong><span>Virtual Safety Car</span></li>
           <li><strong>Lap 30</strong><span>Safety Car</span></li>
           <li><strong>Lap 32</strong><span>Red flag</span></li>
-          <li><strong>Lap 39</strong><span>Second Safety Car</span></li>
+          <li><strong>After Lap 39</strong><span>Second Safety Car</span></li>
         </ul>
 
         <figure class="strategy-figure">
@@ -136,8 +146,8 @@
           <h2 id="strategy-decomposition-title">Where the Sixteen Positions Came From</h2>
         </div>
         <p class="strategy-lead">
-          Breaking the recovery into strategic phases separates the positions Verstappen won on track from those
-          created by the pit split and the position he gained after the final restart.
+          Twelve of the sixteen places came before the Lap 28 pit decisions. Comparing the running order at
+          each stage shows which places Verstappen gained and which he retained during the interruption.
         </p>
 
         <ol class="strategy-decision-list strategy-phase-list">
@@ -203,14 +213,14 @@
           </figcaption>
         </figure>
 
-        <aside class="strategy-caveat strategy-caveat--key" aria-labelledby="strategy-position-distinction-title">
+        <div role="note" class="strategy-caveat strategy-caveat--key" aria-labelledby="strategy-position-distinction-title">
           <p class="eyebrow">Key distinction</p>
-          <h3 id="strategy-position-distinction-title">The red flag protected track position; it did not create the three-place gain</h3>
+          <h3 id="strategy-position-distinction-title">The red flag protected the three places gained at the pit stops</h3>
           <p>
             The pit decisions moved Verstappen from P5 to P2. The red flag then preserved that track position by
             allowing the stay-out group to change tyres without a conventional pit-lane loss.
           </p>
-        </aside>
+        </div>
       </section>
 
       <section class="strategy-panel strategy-counterfactual" aria-labelledby="strategy-counterfactual-title">
@@ -269,7 +279,7 @@
           </div>
         </dl>
 
-        <aside class="strategy-caveat" aria-labelledby="strategy-counterfactual-caveat-title">
+        <div role="note" class="strategy-caveat" aria-labelledby="strategy-counterfactual-caveat-title">
           <p class="eyebrow">Critical limitation</p>
           <h3 id="strategy-counterfactual-caveat-title">This is not a certain classification without the red flag</h3>
           <p>
@@ -277,7 +287,7 @@
             stopped later under the Safety Car, which could have reduced their position loss. The model therefore
             shows the potential value of the free tyre change, not a definitive alternate race result.
           </p>
-        </aside>
+        </div>
 
         <figure class="strategy-figure">
           <a
@@ -422,7 +432,7 @@
           <li>
             <span class="strategy-step-number" aria-hidden="true">01</span>
             <div>
-              <h3>On-track recovery</h3>
+              <h3>Early recovery</h3>
               <p>
                 He moved from P17 to P5 before the VSC, gaining twelve positions without relying on the decisive
                 strategic sequence.
@@ -505,13 +515,13 @@
       </section>
 
       <nav class="strategy-footer-nav" aria-label="Case study footer navigation">
-        <a class="back-link strategy-back-link" href="../index.html#f1-strategy">← Back to F1 Strategy Analysis</a>
+        <a class="back-link strategy-back-link" href="../index.html#f1-strategy">← Back to F1 strategy</a>
         <div class="strategy-footer-case-links">
           <a class="back-link strategy-back-link strategy-footer-case-link" href="f1-singapore-2023-strategy.html">
-            ← Previous case: Singapore 2023
+            ← Previous · Singapore 2023
           </a>
           <a class="back-link strategy-back-link strategy-footer-case-link" href="f1-france-2021-strategy.html">
-            Next case: France 2021 →
+            Next · France 2021 →
           </a>
         </div>
       </nav>
@@ -523,6 +533,6 @@
     <a href="#top">Back to top</a>
   </footer>
 
-  <script src="../script.js?v=20260718-site-cleanup"></script>
+  <script src="../script.js?v=20261229"></script>
 </body>
 </html>

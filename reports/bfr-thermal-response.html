@@ -4,25 +4,35 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="icon" href="../images/favicon.svg" type="image/svg+xml" />
-  <meta
-    name="description"
-    content="Bruin Formula Racing case study examining battery, inverter, coolant, and power-module thermal response during dynamic running."
-  />
   <title>Thermal Response During Dynamic Running | Kristofer Tsai</title>
-  <link rel="stylesheet" href="../style.css?v=20260718-site-cleanup" />
+  <meta name="description" content="How battery, coolant and inverter temperatures changed during a 93.6-second run in UCLA’s Formula SAE car." />
+  <meta name="author" content="Kristofer Tsai" />
+  <link rel="canonical" href="https://kristofertsai.com/reports/bfr-thermal-response.html" />
+  <meta property="og:locale" content="en_GB" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Kristofer Tsai" />
+  <meta property="og:url" content="https://kristofertsai.com/reports/bfr-thermal-response.html" />
+  <meta property="og:title" content="Thermal Response During Dynamic Running | Kristofer Tsai" />
+  <meta property="og:description" content="How battery, coolant and inverter temperatures changed during a 93.6-second run in UCLA’s Formula SAE car." />
+  <meta property="og:image" content="https://kristofertsai.com/images/kristofer-tsai-preview.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="628" />
+  <meta property="og:image:alt" content="Kristofer Tsai, UCLA Mechanical Engineering. Engineering, research and data analytics." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="../style.css?v=20261229" />
 </head>
-<body class="report-page bfr-case-page motor-case-page thermal-case-page">
+<body id="top" class="report-page bfr-case-page motor-case-page thermal-case-page">
   <a class="skip-link" href="#report-content">Skip to case study</a>
 
-  <header class="site-header" id="top">
+  <header class="site-header">
     <nav class="nav" aria-label="Case study navigation">
       <a class="brand" href="../index.html#top" aria-label="Kristofer Tsai home">
-        <span class="brand-mark">KT</span>
+        <span class="brand-mark" aria-hidden="true">KT</span>
         <span class="brand-text">Kristofer Tsai</span>
       </a>
       <ul class="nav-links report-nav-links motor-case-nav-links">
-        <li><a href="../index.html#bfr">Bruin Formula Racing</a></li>
-        <li><a href="../index.html#projects">Reports</a></li>
+        <li><a href="../index.html#bfr">Telemetry</a></li>
+        <li><a href="../index.html#projects">Research</a></li>
         <li><a href="../index.html#contact">Contact</a></li>
       </ul>
     </nav>
@@ -195,6 +205,7 @@
               <p>
                 For each component, the starting and ending temperatures were estimated using the average of the first
                 and final five seconds. The maximum recorded value was used to calculate peak temperature rise.
+                Rounding can make the reported changes differ by 0.01°C from the difference between displayed values.
               </p>
             </div>
           </li>
@@ -213,7 +224,7 @@
             <div class="motor-method-copy">
               <h3>Align torque and temperature</h3>
               <p>
-                Delivered torque and thermal data were grouped by whole elapsed seconds. Torque was smoothed over three
+                Inverter torque feedback and thermal data were grouped by whole elapsed seconds. Torque was smoothed over three
                 seconds, while inverter temperatures were smoothed over five seconds to make the overall load and
                 thermal trends easier to compare.
               </p>
@@ -267,10 +278,10 @@
                 The inverter hot spot rose from 33.70°C to a peak of 36.80°C, an increase of 3.10°C. It ended at
                 36.58°C, retaining most of the accumulated heat near the end of the segment.
               </p>
-              <aside class="motor-result-highlight" aria-label="Engineering interpretation">
+              <div role="note" class="motor-result-highlight" aria-label="Engineering interpretation">
                 The inverter hot spot and control board accumulated heat more steadily, while coolant and battery
                 temperatures changed more gradually over the short segment.
-              </aside>
+              </div>
             </div>
 
             <div class="thermal-data-block" aria-labelledby="system-results-title">
@@ -361,10 +372,10 @@
                 Module A reached the highest absolute temperature at 38.99°C, while Module C showed the largest rise
                 from its starting temperature at 3.49°C.
               </p>
-              <aside class="motor-result-highlight" aria-label="Explanation of negative ending temperature changes">
+              <div role="note" class="motor-result-highlight" aria-label="Explanation of negative ending temperature changes">
                 The modules ended below their starting temperatures because torque demand stopped near the end of the
                 segment and the modules cooled rapidly during the final low-load period.
-              </aside>
+              </div>
             </div>
 
             <div class="thermal-data-block" aria-labelledby="module-results-title">
@@ -508,10 +519,10 @@
                 fell during lower-load or zero-torque operation. The inverter hot-spot temperature responded more
                 slowly and retained accumulated heat after individual torque events had ended.
               </p>
-              <aside class="thermal-caution" aria-label="Interpretation caution">
+              <div role="note" class="thermal-caution" aria-label="Interpretation caution">
                 The dual-axis plot is used to compare timing and general behaviour. It does not prove that torque and
                 temperature are directly proportional.
-              </aside>
+              </div>
             </div>
 
             <div class="thermal-data-block" aria-labelledby="torque-observations-title">
@@ -589,7 +600,7 @@
       <nav class="motor-case-footer-nav thermal-case-footer-nav" aria-label="Case study footer navigation">
         <a class="back-link motor-case-back-link" href="../index.html#bfr">← Back to Bruin Formula Racing</a>
         <a class="thermal-footer-previous" href="bfr-motor-torque-response.html">
-          Previous analysis: Motor Torque Response &amp; Operating Behaviour
+          ← Previous · Motor torque response
         </a>
       </nav>
     </section>
@@ -600,6 +611,6 @@
     <a href="#top">Back to top</a>
   </footer>
 
-  <script src="../script.js?v=20260718-site-cleanup"></script>
+  <script src="../script.js?v=20261229"></script>
 </body>
 </html>

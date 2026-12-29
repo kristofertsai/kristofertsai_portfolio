@@ -4,25 +4,35 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="icon" href="../images/favicon.svg" type="image/svg+xml" />
-  <meta
-    name="description"
-    content="Bruin Formula Racing case study examining inverter torque tracking, motor RPM usage, and positive-torque operating distributions."
-  />
   <title>Motor Torque Response &amp; Operating Behaviour | Kristofer Tsai</title>
-  <link rel="stylesheet" href="../style.css?v=20260718-site-cleanup" />
+  <meta name="description" content="After correcting torque signs and aligning readings at 10 Hz, I measured a mean absolute error of 0.17 Nm between command and inverter feedback." />
+  <meta name="author" content="Kristofer Tsai" />
+  <link rel="canonical" href="https://kristofertsai.com/reports/bfr-motor-torque-response.html" />
+  <meta property="og:locale" content="en_GB" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Kristofer Tsai" />
+  <meta property="og:url" content="https://kristofertsai.com/reports/bfr-motor-torque-response.html" />
+  <meta property="og:title" content="Motor Torque Response &amp; Operating Behaviour | Kristofer Tsai" />
+  <meta property="og:description" content="After correcting torque signs and aligning readings at 10 Hz, I measured a mean absolute error of 0.17 Nm between command and inverter feedback." />
+  <meta property="og:image" content="https://kristofertsai.com/images/kristofer-tsai-preview.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="628" />
+  <meta property="og:image:alt" content="Kristofer Tsai, UCLA Mechanical Engineering. Engineering, research and data analytics." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="../style.css?v=20261229" />
 </head>
-<body class="report-page bfr-case-page motor-case-page">
+<body id="top" class="report-page bfr-case-page motor-case-page">
   <a class="skip-link" href="#report-content">Skip to case study</a>
 
-  <header class="site-header" id="top">
+  <header class="site-header">
     <nav class="nav" aria-label="Case study navigation">
       <a class="brand" href="../index.html#top" aria-label="Kristofer Tsai home">
-        <span class="brand-mark">KT</span>
+        <span class="brand-mark" aria-hidden="true">KT</span>
         <span class="brand-text">Kristofer Tsai</span>
       </a>
       <ul class="nav-links report-nav-links motor-case-nav-links">
-        <li><a href="../index.html#bfr">Bruin Formula Racing</a></li>
-        <li><a href="../index.html#projects">Reports</a></li>
+        <li><a href="../index.html#bfr">Telemetry</a></li>
+        <li><a href="../index.html#projects">Research</a></li>
         <li><a href="../index.html#contact">Contact</a></li>
       </ul>
     </nav>
@@ -35,9 +45,9 @@
       <h1 id="motor-case-title">Motor Torque Response &amp; Operating Behaviour</h1>
       <p class="hero-subtitle">Bruin Formula Racing — Inverter torque tracking and motor operating-region analysis</p>
       <p class="motor-case-hero-copy">
-        This study examines how accurately the inverter delivered requested motor torque and where the motor operated
-        during the dynamic portion of the logged run. The analysis focuses on torque-command tracking, RPM usage, and
-        the distribution of positive motor torque.
+        I compared the inverter’s torque command with its feedback signal, then measured how much time the
+        motor spent in each speed and torque range. The charts use “delivered torque” for the inverter’s
+        reported value. I assessed agreement between the two signals without independently measuring shaft torque.
       </p>
       <ul class="motor-case-meta" aria-label="Case study metadata">
         <li class="motor-case-meta-item">347-channel source log</li>
@@ -59,7 +69,7 @@
             <dd class="motor-metric-value">0.9999</dd>
           </div>
           <div class="motor-metric-card motor-metric-card--priority">
-            <dt class="motor-metric-label">Mean absolute torque error</dt>
+            <dt class="motor-metric-label">Mean absolute tracking error</dt>
             <dd class="motor-metric-value">0.17 Nm</dd>
           </div>
           <div class="motor-metric-card">
@@ -67,7 +77,7 @@
             <dd class="motor-metric-value">0.32 Nm</dd>
           </div>
           <div class="motor-metric-card">
-            <dt class="motor-metric-label">Maximum delivered torque</dt>
+            <dt class="motor-metric-label">Maximum reported torque</dt>
             <dd class="motor-metric-value">95.5 Nm</dd>
           </div>
           <div class="motor-metric-card">
@@ -81,8 +91,8 @@
         <p class="eyebrow">Project question</p>
         <h2 id="motor-question-title">What was investigated?</h2>
         <p>
-          The analysis was designed to answer two questions: how closely did delivered motor torque follow the
-          inverter’s commanded value, and which RPM and torque regions were used most often during dynamic running?
+          How closely did the inverter’s torque feedback follow its command? Which motor speeds and torque
+          ranges were most common during dynamic running?
         </p>
       </section>
 
@@ -188,10 +198,10 @@
               The points remain close to the perfect-tracking line from low torque through the approximately 95 Nm
               maximum-torque region.
             </p>
-            <aside class="motor-result-highlight" aria-label="Highlighted torque tracking result">
+            <div role="note" class="motor-result-highlight" aria-label="Highlighted torque tracking result">
               <span>Mean absolute command–feedback error:</span>
               <strong>0.17 Nm</strong>
-            </aside>
+            </div>
           </div>
         </div>
       </section>
@@ -270,8 +280,7 @@
             <p class="eyebrow motor-result-kicker">Result 03 · Torque operating distribution</p>
             <h2 id="motor-result-three-title">Positive torque demand was split between moderate and high-load operation</h2>
             <p>
-              Positive-torque operation showed two prominent behaviours: moderate demand in the 20–40 Nm range and
-              strong acceleration above 60 Nm. In total, 52.2% of positive-torque operation occurred between 60 and
+              The motor spent 26.4% of positive-torque operation in the 20–40 Nm band and 52.2% between 60 and
               100 Nm.
             </p>
             <dl class="motor-distribution-list" aria-label="Positive-torque operating distribution">
@@ -313,8 +322,7 @@
           <article class="motor-interpretation-card">
             <h3>Torque response</h3>
             <p>
-              The inverter delivered the requested motor torque with extremely small tracking error across the measured
-              range.
+              The inverter’s feedback tracked the requested torque with a mean absolute error of 0.17 Nm.
             </p>
           </article>
           <article class="motor-interpretation-card">
@@ -325,10 +333,10 @@
             </p>
           </article>
           <article class="motor-interpretation-card">
-            <h3>Driver demand</h3>
+            <h3>Torque demand</h3>
             <p>
-              The torque distribution suggests repeated switching between moderate demand and high-load acceleration,
-              with relatively little operation in the 5–20 Nm range.
+              Both moderate and high loads were common. The 5–20 Nm band accounted for only 5.1% of
+              positive-torque operation.
             </p>
           </article>
         </div>
@@ -347,10 +355,8 @@
 
       <nav class="motor-case-footer-nav" aria-label="Case study footer navigation">
         <a class="back-link motor-case-back-link" href="../index.html#bfr">← Back to Bruin Formula Racing</a>
-        <a class="motor-next-project" href="bfr-thermal-response.html">
-          <span>Next analysis:</span>
-          <strong>Thermal Response During Dynamic Running</strong>
-        </a>
+        <a href="bfr-raw-logs-telemetry.html">← Previous · Telemetry audit</a>
+        <a href="bfr-thermal-response.html">Next · Thermal response →</a>
       </nav>
     </section>
   </main>
@@ -360,6 +366,6 @@
     <a href="#top">Back to top</a>
   </footer>
 
-  <script src="../script.js?v=20260718-site-cleanup"></script>
+  <script src="../script.js?v=20261229"></script>
 </body>
 </html>

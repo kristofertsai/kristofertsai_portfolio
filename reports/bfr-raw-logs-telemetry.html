@@ -4,21 +4,34 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="icon" href="../images/favicon.svg" type="image/svg+xml" />
-  <meta name="description" content="Bruin Formula Racing telemetry case study covering data cleaning, channel validation, torque sign correction, and analysis limitations." />
   <title>From Raw Logs to Usable Telemetry | Kristofer Tsai</title>
-  <link rel="stylesheet" href="../style.css?v=20260718-site-cleanup" />
+  <meta name="description" content="An audit of 347 telemetry channels from UCLA’s Formula SAE car identifies reliable powertrain signals and explains why wheel speeds were excluded." />
+  <meta name="author" content="Kristofer Tsai" />
+  <link rel="canonical" href="https://kristofertsai.com/reports/bfr-raw-logs-telemetry.html" />
+  <meta property="og:locale" content="en_GB" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Kristofer Tsai" />
+  <meta property="og:url" content="https://kristofertsai.com/reports/bfr-raw-logs-telemetry.html" />
+  <meta property="og:title" content="From Raw Logs to Usable Telemetry | Kristofer Tsai" />
+  <meta property="og:description" content="An audit of 347 telemetry channels from UCLA’s Formula SAE car identifies reliable powertrain signals and explains why wheel speeds were excluded." />
+  <meta property="og:image" content="https://kristofertsai.com/images/kristofer-tsai-preview.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="628" />
+  <meta property="og:image:alt" content="Kristofer Tsai, UCLA Mechanical Engineering. Engineering, research and data analytics." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="../style.css?v=20261229" />
 </head>
-<body class="report-page bfr-case-page">
+<body id="top" class="report-page bfr-case-page">
   <a class="skip-link" href="#report-content">Skip to case study</a>
-  <header class="site-header" id="top">
+  <header class="site-header">
     <nav class="nav" aria-label="Case study navigation">
       <a class="brand" href="../index.html#top" aria-label="Kristofer Tsai home">
-        <span class="brand-mark">KT</span>
+        <span class="brand-mark" aria-hidden="true">KT</span>
         <span class="brand-text">Kristofer Tsai</span>
       </a>
       <ul class="nav-links report-nav-links">
-        <li><a href="../index.html#bfr">Bruin Formula Racing</a></li>
-        <li><a href="../index.html#projects">Reports</a></li>
+        <li><a href="../index.html#bfr">Telemetry</a></li>
+        <li><a href="../index.html#projects">Research</a></li>
         <li><a href="../index.html#contact">Contact</a></li>
       </ul>
     </nav>
@@ -29,13 +42,11 @@
       <a class="back-link" href="../index.html#bfr">← Back to Bruin Formula Racing</a>
       <p class="eyebrow">BRUIN FORMULA RACING · CASE STUDY 01</p>
       <h1 id="telemetry-case-title">From Raw Logs to Usable Telemetry</h1>
-      <p class="hero-subtitle">Building a trustworthy analysis foundation from Bruin Formula Racing endurance data</p>
+      <p class="hero-subtitle">Which signals in the car’s test log could support an engineering decision?</p>
       <p class="case-hero-copy">
-        Before analysing endurance performance, I first validated the telemetry dataset to understand which signals were
-        reliable enough to support engineering conclusions. The log contained hundreds of channels from the inverter,
-        BMS, IMU, GPS, VCU, SDU, and sensor modules, but not every channel was usable. This case study walks through the
-        data-cleaning process: timestamp cleaning, channel health auditing, duplicate signal handling, torque sign
-        correction, canonical signal selection, and clearly documented limitations.
+        I audited 347 telemetry channels across approximately 29,000 records. The wheel-speed channels read zero
+        and the GPS data were invalid. The inverter signals looked inconsistent too, until I found that requested
+        torque and torque feedback used opposite signs.
       </p>
       <div class="tool-row report-tools">
         <span>Telemetry cleaning</span>
@@ -46,12 +57,12 @@
     </section>
 
     <section class="section report-shell bfr-case-shell" aria-label="Telemetry case study">
-      <aside class="report-aside bfr-case-aside" aria-labelledby="telemetry-dataset-title">
+      <div role="note" class="report-aside bfr-case-aside" aria-labelledby="telemetry-dataset-title">
         <p class="eyebrow" id="telemetry-dataset-title">Dataset</p>
         <p><strong>Example file:</strong> BFR_2026-06-06_09-11-15_AM.csv</p>
         <p>The cleaned dataset is strongest for analyses using inverter, BMS, coolant-temperature, inverter-temperature, and selected IMU channels.</p>
         <p>It is not used here for lap timing, track maps, GPS speed, wheel speed, braking, tyre behaviour, or suspension conclusions.</p>
-      </aside>
+      </div>
 
       <article class="report-document bfr-case-document">
         <section aria-labelledby="audit-summary-title">
@@ -319,11 +330,15 @@
         <section aria-labelledby="takeaway-title" class="engineering-takeaway">
           <h2 id="takeaway-title">Engineering takeaway</h2>
           <p>
-            The cleaning process showed that this telemetry log was strongest for powertrain energy and thermal analysis,
-            not lap-time or vehicle-speed analysis. By validating the channels first, I avoided drawing unsupported
-            conclusions from incomplete data and built a trustworthy foundation for later endurance analysis.
+            I excluded lap time and vehicle speed from the analysis because the log lacked reliable position and
+            wheel-speed data. The validated inverter and battery channels let me investigate torque tracking,
+            estimate electrical power and compare temperature changes under load.
           </p>
         </section>
+        <nav class="motor-case-footer-nav" aria-label="Case study footer navigation">
+          <a class="back-link motor-case-back-link" href="../index.html#bfr">← Back to Bruin Formula Racing</a>
+          <a href="bfr-motor-torque-response.html">Next · Motor torque response →</a>
+        </nav>
       </article>
     </section>
   </main>
@@ -333,6 +348,6 @@
     <a href="#top">Back to top</a>
   </footer>
 
-  <script src="../script.js?v=20260718-site-cleanup"></script>
+  <script src="../script.js?v=20261229"></script>
 </body>
 </html>

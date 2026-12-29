@@ -4,24 +4,34 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="icon" href="../images/favicon.svg" type="image/svg+xml" />
-  <meta
-    name="description"
-    content="A Bahrain 2024 pilot testing whether an adjusted Formula 1 FP2 long-run model predicts separately constructed, traffic-filtered race pace using public OpenF1 timing data."
-  />
-  <title>From Practice to Race Day: Bahrain 2024 F1 Pace Pilot | Kristofer Tsai</title>
-  <link rel="stylesheet" href="../style.css?v=20260826-bahrain-review" />
+  <title>Bahrain 2024 | Can Practice Predict F1 Race Pace? | Kristofer Tsai</title>
+  <meta name="description" content="A model fitted to Bahrain practice data correctly ranked 41 of 45 constructor pairs by pace in a historical test against 539 filtered race laps." />
+  <meta name="author" content="Kristofer Tsai" />
+  <link rel="canonical" href="https://kristofertsai.com/reports/f1-bahrain-2024-fp2-race-pace.html" />
+  <meta property="og:locale" content="en_GB" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Kristofer Tsai" />
+  <meta property="og:url" content="https://kristofertsai.com/reports/f1-bahrain-2024-fp2-race-pace.html" />
+  <meta property="og:title" content="Bahrain 2024 | Can Practice Predict F1 Race Pace? | Kristofer Tsai" />
+  <meta property="og:description" content="A model fitted to Bahrain practice data correctly ranked 41 of 45 constructor pairs by pace in a historical test against 539 filtered race laps." />
+  <meta property="og:image" content="https://kristofertsai.com/images/kristofer-tsai-preview.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="628" />
+  <meta property="og:image:alt" content="Kristofer Tsai, UCLA Mechanical Engineering. Engineering, research and data analytics." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="../style.css?v=20261229" />
 </head>
-<body class="report-page f1-case-page strategy-case-page bahrain-case-page">
+<body id="top" class="report-page f1-case-page strategy-case-page bahrain-case-page">
   <a class="skip-link" href="#strategy-content">Skip to pilot study</a>
 
-  <header class="site-header" id="top">
+  <header class="site-header">
     <nav class="nav" aria-label="Pilot study navigation">
       <a class="brand" href="../index.html#top" aria-label="Kristofer Tsai home">
-        <span class="brand-mark">KT</span>
+        <span class="brand-mark" aria-hidden="true">KT</span>
         <span class="brand-text">Kristofer Tsai</span>
       </a>
       <ul class="nav-links report-nav-links strategy-nav-links">
-        <li><a href="../index.html#f1-strategy">F1 Strategy Analysis</a></li>
+        <li><a href="../index.html#projects">Research</a></li>
         <li><a href="f1-france-2021-strategy.html">France 2021</a></li>
         <li><a href="../index.html#contact">Contact</a></li>
       </ul>
@@ -30,20 +40,21 @@
 
   <main id="strategy-content">
     <section class="report-hero section strategy-hero" aria-labelledby="strategy-title">
-      <a class="back-link strategy-back-link" href="../index.html#f1-strategy">← Back to F1 Strategy Analysis</a>
+      <a class="back-link strategy-back-link" href="../index.html#projects">← Back to research</a>
       <p class="eyebrow">F1 PACE ANALYSIS · CASE 04 · BAHRAIN 2024 PILOT</p>
       <h1 id="strategy-title">From Practice to Race Day: Does FP2 Long-Run Pace Predict Formula 1 Race Pace?</h1>
       <p class="hero-subtitle strategy-hero-subtitle">
-        A Bahrain 2024 methodology pilot that locks an FP2 estimate before comparing it with a separately
-        constructed race-pace benchmark from public OpenF1 timing data.
+        I used public OpenF1 timing data from Bahrain 2024 to test whether long runs in second practice (FP2)
+        could predict the relative race pace of ten constructors.
       </p>
       <p class="report-meta">Bahrain pilot · 20 drivers · 10 constructors · 539 retained race laps</p>
-      <aside class="strategy-research-question" aria-labelledby="pilot-scope-label">
+      <div role="note" class="strategy-research-question" aria-labelledby="pilot-scope-label">
         <p class="eyebrow" id="pilot-scope-label">Pilot scope</p>
         <p>
-          This is a one-Grand-Prix methodology pilot, not a completed season-wide conclusion.
+          This retrospective test covers one Grand Prix. I fixed the practice model before selecting the race
+          laps for validation. The target was each constructor’s pace gap to the field median.
         </p>
-      </aside>
+      </div>
       <p class="strategy-disclaimer" role="note">
         Independent analysis using publicly available data. Not affiliated with Formula 1 or any Formula 1 team.
       </p>
@@ -62,8 +73,8 @@
           <h2 id="strategy-summary-title">The Bahrain validation in six measures</h2>
         </div>
         <p class="strategy-lead">
-          The locked FP2 model closely tracked the separately constructed, traffic-filtered race estimate in this
-          pilot, while retaining meaningful error and one clear constructor-level miss.
+          The model correctly ordered 41 of 45 constructor pairings against race pace estimated from 539
+          traffic-filtered laps. The mean absolute error in the ten predicted pace gaps was 0.250 s/lap.
         </p>
         <dl class="strategy-evidence-grid">
           <div class="strategy-evidence-card">
@@ -99,11 +110,9 @@
           <h2 id="strategy-question-title">Can FP2 long-run pace predict race-day competitive order?</h2>
         </div>
         <p class="strategy-lead">
-          This project tests whether adjusted FP2 long-run pace predicts adjusted, traffic-filtered race pace and
-          competitive order. The FP2 prediction was locked before the race sample was constructed, keeping the race
-          analysis as a separate validation rather than allowing the race result to reshape the FP2 model. This
-          mirrors an early-weekend strategy task: form a pre-race view from incomplete practice data, then test it
-          against later evidence without back-fitting.
+          I compared the practice prediction with an independent estimate of race pace. A car’s finishing
+          position also depends on pit stops, traffic and incidents, so I used adjusted lap times to rank
+          the constructors. I kept the practice model fixed throughout the comparison.
         </p>
       </section>
 
@@ -133,7 +142,7 @@
           </li>
           <li>
             <strong>Race traffic</strong>
-            <span>A 2.0-second exclusion threshold applied using the official interval-to-car-ahead feed</span>
+            <span>A 2.0-second exclusion threshold applied using OpenF1’s interval to the car ahead</span>
           </li>
           <li>
             <strong>Pace adjustment</strong>
@@ -252,8 +261,8 @@
           <h2 id="strategy-validation-title">Strong ordering signal, with Ferrari as the largest miss</h2>
         </div>
         <p class="strategy-lead">
-          The validation supports a strong Bahrain relationship between the locked FP2 prediction and
-          traffic-filtered race pace, but it does not show that FP2 predicted the race perfectly.
+          Ferrari’s predicted pace was 0.083 s/lap faster than the field median. Its adjusted race pace
+          was 0.778 s/lap faster, a difference of about 0.70 s/lap.
         </p>
 
         <ol class="strategy-decision-list">
@@ -275,8 +284,8 @@
             <span class="strategy-step-number" aria-hidden="true">03</span>
             <div>
               <h3>Rank ordering largely retained</h3>
-              <p>Eight of ten constructors finished within one rank of the FP2 order; Ferrari and McLaren each moved
-                two positions.</p>
+              <p>Eight of ten constructors ranked within one place of the FP2 prediction on adjusted race pace.
+                Ferrari and McLaren each moved two places.</p>
             </div>
           </li>
           <li>
@@ -347,14 +356,14 @@
             <dd>0.250 → 0.270 s/lap<span>Primary estimate versus the result under the less conservative filter.</span></dd>
           </div>
         </dl>
-        <aside class="strategy-caveat strategy-caveat--key" aria-labelledby="strategy-robustness-caveat-title">
+        <div role="note" class="strategy-caveat strategy-caveat--key" aria-labelledby="strategy-robustness-caveat-title">
           <p class="eyebrow">Interpretation</p>
           <h3 id="strategy-robustness-caveat-title">The result does not depend on the primary traffic threshold alone</h3>
           <p>
             The stable ordering and modest metric changes indicate that the Bahrain result is not driven entirely by
             the selected traffic threshold.
           </p>
-        </aside>
+        </div>
       </section>
 
       <section class="strategy-panel strategy-limitations" aria-labelledby="strategy-limitations-title">
@@ -384,17 +393,16 @@
           <h2 id="strategy-next-title">Test the fixed method at two more races</h2>
         </div>
         <p class="strategy-lead">
-          The fixed methodology will next be tested unchanged at Spain and Abu Dhabi before expansion to a larger
-          eligible 2024 sample. FP1 and FP3 remain later sensitivity comparisons rather than part of the primary
-          predictor.
+          A further test would apply the same method to Spain and Abu Dhabi before expanding the 2024 sample.
+          Separate comparisons with FP1 and FP3 could show how sensitive the prediction is to the practice session.
         </p>
       </section>
 
       <nav class="strategy-footer-nav" aria-label="Pilot study footer navigation">
-        <a class="back-link strategy-back-link" href="../index.html#f1-strategy">← Back to F1 Strategy Analysis</a>
+        <a class="back-link strategy-back-link" href="../index.html#projects">← Back to research</a>
         <div class="strategy-footer-case-links">
           <a class="back-link strategy-back-link strategy-footer-case-link" href="f1-france-2021-strategy.html">
-            ← Previous case: France 2021
+            ← Previous · France 2021
           </a>
         </div>
       </nav>
@@ -406,6 +414,6 @@
     <a href="#top">Back to top</a>
   </footer>
 
-  <script src="../script.js?v=20260718-site-cleanup"></script>
+  <script src="../script.js?v=20261229"></script>
 </body>
 </html>
