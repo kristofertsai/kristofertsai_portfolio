@@ -1,5 +1,6 @@
-# Keep historical documents and editor settings out of the GitHub Pages build.
+# Keep the editable résumé, historical documents and editor settings out of GitHub Pages.
 exclude:
+  - assets/documents/Kristofer_Tsai_Resume.docx
   - assets/documents/Kristofer Tsai 2026 Resume.pdf
   - assets/documents/Kristofer Tsai 2026 Resume.docx
   - assets/documents/kristofer-tsai-2025-resume-redbull.docx
