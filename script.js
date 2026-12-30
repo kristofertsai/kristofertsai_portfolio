@@ -16,7 +16,6 @@ if (tabList && 'inert' in HTMLElement.prototype) {
       tab.tabIndex = selected ? 0 : -1;
       panels[i].inert = !selected;
     });
-    tabList.style.setProperty('--selected', index);
   }
 
   function followFragment() {
@@ -25,7 +24,7 @@ if (tabList && 'inert' in HTMLElement.prototype) {
     if (panel) {
       const wasHidden = panel.inert;
       selectTab(panels.indexOf(panel));
-      // A narrow viewport may have had no layout box for the browser to scroll to.
+      // A hidden panel has no layout box for the browser to scroll to.
       if (wasHidden) target.scrollIntoView({ block: 'start' });
     } else if (!location.hash || target?.closest('#projects')) {
       selectTab(Math.max(0, tabs.indexOf(target)));
@@ -37,7 +36,7 @@ if (tabList && 'inert' in HTMLElement.prototype) {
     selectTab(index);
     if (location.hash !== tab.hash) history.pushState(null, '', tab.hash);
     const top = panels[index].getBoundingClientRect().top;
-    if (top < tabList.getBoundingClientRect().bottom || top > window.innerHeight - 180) {
+    if (tabList.getBoundingClientRect().top < 75 || top > window.innerHeight - 180) {
       panels[index].scrollIntoView({ block: 'start' });
     }
   }
@@ -81,8 +80,6 @@ const navLinks = document.querySelector('#primary-navigation');
 
 if (navToggle && navLinks) {
   const nav = navToggle.closest('nav');
-  const links = [...navLinks.querySelectorAll('a')];
-  const sections = links.map(link => document.querySelector(link.hash));
   const mobile = window.matchMedia('(max-width: 900px)');
 
   function setMenu(open) {
@@ -107,8 +104,13 @@ if (navToggle && navLinks) {
       navToggle.focus();
     }
   });
+}
 
-  // Section heights vary widely. Follow the heading nearest the top of the viewport.
+// Follow the current section on the homepage and in long articles.
+const sectionNav = navLinks || document.querySelector('.contents');
+if (sectionNav) {
+  const links = [...sectionNav.querySelectorAll('a[href^="#"]')];
+  const sections = links.map(link => document.querySelector(link.hash));
   let activeIndex = -1;
   function updateLocation() {
     const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;

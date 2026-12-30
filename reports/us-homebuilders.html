@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml" />
+  <title>US Homebuilders and the November Housing Starts Forecast | Kristofer Tsai</title>
+  <meta name="description" content="What PulteGroup’s orders revealed about demand, how I forecast US housing starts and where my model missed the November 2026 release." />
+  <meta name="author" content="Kristofer Tsai" />
+  <link rel="canonical" href="https://kristofertsai.com/reports/us-homebuilders.html" />
+  <meta property="og:locale" content="en_GB" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Kristofer Tsai" />
+  <meta property="og:url" content="https://kristofertsai.com/reports/us-homebuilders.html" />
+  <meta property="og:title" content="What did the rebound in US housing starts hide?" />
+  <meta property="og:description" content="A closer look at homebuilder orders and inventory, with a test of my November 2026 forecast against the first Census estimate." />
+  <meta property="og:image" content="https://kristofertsai.com/images/kristofer-tsai-preview.jpg" />
+  <meta property="og:image:alt" content="Kristofer Tsai, UCLA Mechanical Engineering. Engineering, research and data analytics." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="../style.css?v=20261230-research" />
+  <link rel="stylesheet" href="../assets/reports/us-homebuilders/article.css" />
+</head>
+<body id="top" class="report-page housing-page">
+  <a class="skip-link" href="#article">Skip to article</a>
+  <header class="site-header">
+    <nav class="nav" aria-label="Portfolio">
+      <a class="brand" href="../index.html#top" aria-label="Kristofer Tsai home">
+        <span class="brand-mark" aria-hidden="true">KT</span>
+        <span class="brand-text">Kristofer Tsai</span>
+      </a>
+      <ul class="nav-links report-nav-links">
+        <li><a href="../index.html#housing">← Research</a></li>
+        <li><a href="f1-bahrain-2024-fp2-race-pace.html">Bahrain 2024</a></li>
+        <li><a href="../index.html#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="article">
+    <article>
+      <header class="housing-intro">
+        <div>
+          <p class="eyebrow">US homebuilders · 23 November 2026</p>
+          <h1>What did the rebound in US housing starts hide?</h1>
+          <p class="standfirst">
+            US housing starts rose 9.9% in October. But multifamily projects accounted for 72% of the increase,
+            and PulteGroup’s third-quarter orders per community fell 13% year on year.
+          </p>
+          <p>
+            I saw little evidence of a recovery in demand for single-family homes.
+            For November, I forecast <strong>1.262 million starts</strong> at a seasonally adjusted annual rate (SAAR).
+          </p>
+          <a class="outcome-link" href="#outcome">See how the forecast fared on 17 December ↓</a>
+        </div>
+
+        <figure class="starts" aria-labelledby="starts-title">
+          <figcaption id="starts-title">US housing starts by building type</figcaption>
+          <p class="units">May–October 2026 · Thousands of units, SAAR</p>
+          <div class="starts-key" aria-hidden="true">
+            <span>Single-family</span><span>Multifamily</span>
+          </div>
+          <p class="sr-only">Each month lists the total, then units in multifamily buildings, then single-family units.</p>
+          <dl class="starts-bars">
+              <div class="start-bar" style="--single: 889; --multi: 293">
+                <dt>May</dt>
+                <dd class="start-total">1,182</dd>
+                <dd class="start-multi">293</dd>
+                <dd class="start-single">889</dd>
+              </div>
+              <div class="start-bar" style="--single: 902; --multi: 537">
+                <dt>Jun</dt>
+                <dd class="start-total">1,439</dd>
+                <dd class="start-multi">537</dd>
+                <dd class="start-single">902</dd>
+              </div>
+              <div class="start-bar" style="--single: 875; --multi: 494">
+                <dt>Jul</dt>
+                <dd class="start-total">1,369</dd>
+                <dd class="start-multi">494</dd>
+                <dd class="start-single">875</dd>
+              </div>
+              <div class="start-bar" style="--single: 882; --multi: 398">
+                <dt>Aug</dt>
+                <dd class="start-total">1,280</dd>
+                <dd class="start-multi">398</dd>
+                <dd class="start-single">882</dd>
+              </div>
+              <div class="start-bar" style="--single: 831; --multi: 360">
+                <dt>Sep</dt>
+                <dd class="start-total">1,191</dd>
+                <dd class="start-multi">360</dd>
+                <dd class="start-single">831</dd>
+              </div>
+              <div class="start-bar" style="--single: 864; --multi: 445">
+                <dt>Oct</dt>
+                <dd class="start-total">1,309</dd>
+                <dd class="start-multi">445</dd>
+                <dd class="start-single">864</dd>
+              </div>
+          </dl>
+          <p class="figure-note">
+            Of October’s 118,000 increase, 85,000 came from buildings with two or more units and 33,000 from single-family homes.
+          </p>
+          <p class="source">Source · <a href="https://www.census.gov/construction/nrc/pdf/newresconst_202610.pdf">Census and HUD, October release (PDF)</a>, table 3a. Multifamily is total less single-family.</p>
+        </figure>
+      </header>
+
+      <div class="housing-layout">
+        <nav class="contents" aria-label="In this article">
+          <a href="#demand">Housing demand</a>
+          <a href="#builders">Builder economics</a>
+          <a href="#forecast">November forecast</a>
+          <a href="#validation">Historical test</a>
+          <a href="#outcome">December review</a>
+          <a href="#sources">Sources and notes</a>
+        </nav>
+
+        <div class="housing-copy">
+          <section id="demand">
+            <p class="eyebrow">Market evidence</p>
+            <h2>Fewer homes for sale, but a slower sales pace</h2>
+            <p>
+              I wanted to know whether builders could sell more houses. A construction start tells me
+              when work began. It tells me little about when a buyer signed a contract.
+            </p>
+            <p>
+              October’s bounce was noisy. The 90% confidence interval for the monthly change included zero.
+              I compared two three-month periods to see past that volatility. Single-family starts averaged
+              <strong>859,000</strong> annualised from August to October, down 3.3% from 888,700 in May to July.
+              Single-family permits also fell 8.7% in October.
+            </p>
+            <p>
+              At first glance, <a href="https://www.census.gov/construction/nrs/pdf/newressales_202609.pdf">September’s new-home inventory (PDF)</a>
+              looked encouraging. Compared with a year earlier, completed homes for sale fell from 122,000 to 111,000.
+              But total stock fell just 2.3% and the sales rate fell 5.3%. At that pace, it would take
+              <strong>8.4 months</strong> to sell the available homes, up from 8.2. A smaller stock can still turn over more slowly.
+            </p>
+            <p>
+              Those year-on-year changes in total stock, sales and months of supply were all within the survey’s margins of error.
+              I looked for corroboration. <a href="https://www.redfin.com/news/home-prices-decline-october-2026/">Redfin’s October data</a> showed pending sales down 15.1%
+              and active listings up 2.0% year on year. That broader market includes existing homes, so I kept the two measures separate.
+            </p>
+          </section>
+
+          <section id="builders">
+            <p class="eyebrow">Company evidence</p>
+            <h2>PulteGroup expanded while orders slowed</h2>
+            <p>
+              A builder can take more orders simply by opening more communities. To measure sales pace, I divided
+              quarterly net orders by the average number of communities selling homes. Builders call this <strong>absorption</strong>.
+            </p>
+            <figure class="data-figure">
+              <table>
+                <caption>PulteGroup’s quarterly sales pace</caption>
+                <thead>
+                  <tr><th scope="col">Measure</th><th scope="col">Q3 2025</th><th scope="col">Q3 2026</th><th scope="col">Change</th></tr>
+                </thead>
+                <tbody>
+                  <tr><th scope="row">Average communities</th><td>1,002</td><td>1,077</td><td>+7.5%</td></tr>
+                  <tr><th scope="row">Net new orders</th><td>6,638</td><td>6,208</td><td>−6.5%</td></tr>
+                  <tr><th scope="row">Orders per community</th><td>6.62</td><td>5.76</td><td>−13.0%</td></tr>
+                </tbody>
+              </table>
+              <figcaption class="source">Source · PulteGroup results for <a href="https://www.pultegroup.com/investor-relations/news/news-details/2025/PulteGroup-Reports-Third-Quarter-2025-Financial-Results/default.aspx">Q3 2025</a> and <a href="https://www.sec.gov/Archives/edgar/data/822416/000082241626000041/ex991earningspr9302026.htm">Q3 2026</a>. I calculated the changes before rounding.</figcaption>
+            </figure>
+            <p>
+              The decline in sales pace was twice as large as the drop in orders. New openings, geography and the mix of homes
+              can all move that average. To isolate a shift in buyer demand, I’d want to compare the same communities over time.
+            </p>
+            <p>
+              PulteGroup also reported a 4.1% rise in its backlog of homes under contract. That might look like
+              stronger demand until you consider how homes leave the backlog. Pulte closed 8.7% fewer sales than
+              a year earlier, so even a weaker flow of orders could leave more homes waiting for handover.
+            </p>
+            <h3>What would it cost to keep selling?</h3>
+            <p>
+              At <a href="https://www.sec.gov/Archives/edgar/data/882184/000088218426000119/a9302026exhibit991.htm">D.R. Horton</a>, cancellations rose from 20% to 23% of gross orders
+              in the September quarter, year on year. A builder can help a buyer complete the purchase by paying
+              to reduce their mortgage rate. <a href="https://www.sec.gov/Archives/edgar/data/822416/000082241626000007/phm-20251231.htm">PulteGroup deducts that cost</a>
+              from home sale revenue when the sale closes. Orders and the margin impact can therefore show up in different quarters.
+            </p>
+            <p>
+              <a href="https://www.sec.gov/Archives/edgar/data/920760/000162828026062287/ex991-2026831x8kq3.htm">Lennar</a> reported incentives of roughly 12% in the quarter to August.
+              Its home sales gross margin fell from 17.5% to 15.8% year on year. Higher land costs also hurt,
+              while construction savings helped. PulteGroup’s September quarter margin fell from 26.2% to 24.8%.
+              That 24.8% included a hit of about 0.7 percentage points from land write-downs.
+            </p>
+            <p>
+              I’d track mortgage offers on the same homes each week, then compare sales pace and later margins.
+              An advertised rate gives me a way to spot a change in terms. I’d still need the builder’s actual costs to price that concession.
+            </p>
+          </section>
+
+          <section id="forecast">
+            <p class="eyebrow">Original forecast · 23 November 2026</p>
+            <h2>Could permits improve on repeating October?</h2>
+            <p>
+              The order data shaped my view of demand, but I kept it out of the model.
+              My target was the <strong>first published November total</strong>, including apartments.
+              The baseline simply repeated the latest US starts figure.
+            </p>
+            <p>
+              Permits record projects authorised to proceed, so they give some indication of the work that could start next.
+              Using only the latest starts and permits, my regression put November at <strong>1.262 million SAAR</strong>,
+              down 3.6% from October’s 1.309 million. The projected drop of 47,000 was smaller than the model’s historical
+              average miss of 80,000. That comparison made me cautious about the direction of the move.
+              An average error alone can’t give a prediction interval.
+            </p>
+            <details>
+              <summary>How I selected and fitted the model</summary>
+              <p>
+                I began with 36 months from January 2015 to December 2017 and compared four rules over
+                82 monthly forecasts from January 2018 to October 2024. Mean absolute error (MAE) measures
+                the average size of a miss, ignoring its direction.
+              </p>
+              <table>
+                <caption>Development MAE · Thousands of units, SAAR</caption>
+                <thead><tr><th scope="col">Forecast rule</th><th scope="col">MAE</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Repeat latest starts</th><td>100.3</td></tr>
+                  <tr><th scope="row">Regress on starts alone</th><td>100.8</td></tr>
+                  <tr><th scope="row">Starts, permits and mortgage rates</th><td>88.6</td></tr>
+                  <tr><th scope="row">Starts and permits</th><td>85.8</td></tr>
+                </tbody>
+              </table>
+              <p>
+                Adding <a href="https://www.freddiemac.com/pmms">mortgage rates</a> raised the error. I also lacked historical versions of the rate series,
+                so that comparison used the available history filtered by publication date.
+              </p>
+              <p>
+                I kept the two predictors fixed for the next 24 forecasts. For each historical forecast I reconstructed
+                the data available on the 23rd of that month. I refitted the regression by ordinary least squares using only
+                outcomes archived before that day. I took the latest inputs then available in
+                ALFRED, the St Louis Fed’s archive. Archive dates approximate what was public and can miss the timing of a release.
+              </p>
+              <p>
+                For the final fit I had 142 months through October 2026. At the cut-off of 13:26 Pacific on 23 November,
+                October starts were 1,309 and permits were 1,295, in thousands of units SAAR.
+                I’ve rounded the coefficients here for readability.
+              </p>
+              <p class="equation">181.708 + (0.170301 × 1,309) + (0.661877 × 1,295) ≈ <strong>1,261.8</strong></p>
+            </details>
+          </section>
+
+          <section id="validation">
+            <p class="eyebrow">Historical test · November 2024 to October 2026</p>
+            <h2>Lower error overall, but a weaker second year</h2>
+            <p>
+              The model came closer than the baseline in <strong>16 of 24 months</strong>. Mean absolute error fell
+              from 104,800 to 79,900 annualised units, a <strong>23.7% reduction</strong> using unrounded values.
+              I’d already looked at trends in these months before scoring the fixed model, so this test was only partly blind.
+            </p>
+            <figure class="history" aria-labelledby="history-title">
+              <figcaption id="history-title">US housing starts · 24 monthly forecasts</figcaption>
+              <p class="units">Thousands of units, SAAR</p>
+              <div id="explorer" hidden>
+                <div class="chart-modes" role="group" aria-label="Compare forecasts">
+                  <button type="button" aria-pressed="true">Housing starts</button>
+                  <button type="button" aria-pressed="false">Absolute errors</button>
+                </div>
+                <div class="chart-key">
+                  <span>First estimate</span><span>Model</span><span>Baseline</span><span>Older inputs</span>
+                </div>
+                <div class="plot" role="slider" aria-label="Forecast month" tabindex="0" aria-valuemin="1" aria-valuemax="24" aria-valuenow="24">
+                  <svg aria-hidden="true"></svg>
+                </div>
+                <div class="month-picker">
+                  <button type="button" aria-label="Previous month">←</button>
+                  <output></output>
+                  <button type="button" aria-label="Next month">→</button>
+                </div>
+              </div>
+              <p class="figure-note">From October 2025 to April 2026, the latest inputs were two to four months old. The model beat the baseline in just three of those seven months. Its average miss was 92,000, against 71,300 for the baseline.</p>
+              <p class="source">Source · My calculations using <a href="https://www.census.gov/construction/nrc/data/releases.html">Census and HUD releases</a> and historical versions of <a href="https://alfred.stlouisfed.org/series?seid=HOUST">starts</a> and <a href="https://alfred.stlouisfed.org/series?seid=PERMIT">permits</a> from ALFRED.</p>
+              <details id="monthly-data" open>
+                <summary>Monthly figures and input ages</summary>
+                <table>
+                  <caption>Estimates in thousands SAAR. Age is the number of months between the input and forecast months.</caption>
+                  <thead>
+                    <tr><th scope="col">Month</th><th scope="col">First release</th><th scope="col">Model</th><th scope="col">Baseline</th><th scope="col">Age</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><th scope="row">Nov 2024</th><td>1289</td><td>1339.3</td><td>1311</td><td>1</td></tr>
+                    <tr><th scope="row">Dec 2024</th><td>1499</td><td>1382.6</td><td>1289</td><td>1</td></tr>
+                    <tr><th scope="row">Jan 2025</th><td>1366</td><td>1420.3</td><td>1499</td><td>1</td></tr>
+                    <tr><th scope="row">Feb 2025</th><td>1501</td><td>1394.0</td><td>1366</td><td>1</td></tr>
+                    <tr><th scope="row">Mar 2025</th><td>1324</td><td>1402.5</td><td>1501</td><td>1</td></tr>
+                    <tr><th scope="row">Apr 2025</th><td>1361</td><td>1377.0</td><td>1324</td><td>1</td></tr>
+                    <tr><th scope="row">May 2025</th><td>1256</td><td>1353.5</td><td>1361</td><td>1</td></tr>
+                    <tr><th scope="row">Jun 2025</th><td>1321</td><td>1315.1</td><td>1256</td><td>1</td></tr>
+                    <tr><th scope="row">Jul 2025</th><td>1428</td><td>1329.2</td><td>1321</td><td>1</td></tr>
+                    <tr><th scope="row">Aug 2025</th><td>1307</td><td>1320.0</td><td>1428</td><td>1</td></tr>
+                    <tr><th scope="row">Sep 2025</th><td>1306</td><td>1271.0</td><td>1307</td><td>1</td></tr>
+                    <tr><th scope="row">Oct 2025</th><td>1246</td><td>1283.0</td><td>1307</td><td>2</td></tr>
+                    <tr><th scope="row">Nov 2025</th><td>1322</td><td>1283.0</td><td>1307</td><td>3</td></tr>
+                    <tr><th scope="row">Dec 2025</th><td>1404</td><td>1283.0</td><td>1307</td><td>4</td></tr>
+                    <tr><th scope="row">Jan 2026</th><td>1487</td><td>1326.9</td><td>1246</td><td>3</td></tr>
+                    <tr><th scope="row">Feb 2026</th><td>1356</td><td>1379.3</td><td>1404</td><td>2</td></tr>
+                    <tr><th scope="row">Mar 2026</th><td>1502</td><td>1351.7</td><td>1487</td><td>2</td></tr>
+                    <tr><th scope="row">Apr 2026</th><td>1465</td><td>1351.7</td><td>1487</td><td>3</td></tr>
+                    <tr><th scope="row">May 2026</th><td>1177</td><td>1391.3</td><td>1465</td><td>1</td></tr>
+                    <tr><th scope="row">Jun 2026</th><td>1427</td><td>1316.4</td><td>1177</td><td>1</td></tr>
+                    <tr><th scope="row">Jul 2026</th><td>1239</td><td>1330.8</td><td>1427</td><td>1</td></tr>
+                    <tr><th scope="row">Aug 2026</th><td>1275</td><td>1351.2</td><td>1239</td><td>1</td></tr>
+                    <tr><th scope="row">Sep 2026</th><td>1221</td><td>1322.6</td><td>1275</td><td>1</td></tr>
+                    <tr><th scope="row">Oct 2026</th><td>1309</td><td>1316.4</td><td>1221</td><td>1</td></tr>
+                  </tbody>
+                </table>
+              </details>
+            </figure>
+            <p>
+              The model won ten of the first twelve comparisons and just six of the last twelve.
+              Its mean absolute error rose from 59,100 to 100,800. I could see the effect of delayed data most clearly
+              from October to December 2025, when the same inputs produced the same prediction three times.
+              I examined these patterns after scoring and kept all 24 months in the result.
+            </p>
+          </section>
+
+          <section id="outcome">
+            <p class="eyebrow">Retrospective · 17 December 2026</p>
+            <h2>I underestimated the size of the fall</h2>
+            <p>
+              <a href="https://www.census.gov/construction/nrc/pdf/newresconst_202611.pdf">Census and HUD first reported November starts (PDF)</a>
+              at <strong>1.191 million SAAR</strong>. My forecast was about 71,000 too high.
+              Repeating the October figure available on 23 November would have missed by 118,000.
+            </p>
+            <table>
+              <caption>November 2026 · Thousands of units, SAAR</caption>
+              <thead><tr><th scope="col">Estimate</th><th scope="col">Starts</th><th scope="col">Error</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">October baseline</th><td>1,309.0</td><td>+118.0</td></tr>
+                <tr><th scope="row">Original forecast</th><td>1,261.8</td><td>+70.8</td></tr>
+                <tr><th scope="row">First release</th><td>1,191.0</td><td>—</td></tr>
+              </tbody>
+            </table>
+            <p>
+              The release also revised October to 1.282 million. That’s the basis for the published 7.1% fall,
+              with a 90% margin of error of ±12.6 percentage points.
+              I scored both forecasts against the first November estimate and kept the original October input.
+              November sits outside the 24-month test.
+            </p>
+            <p>
+              The model got closer this time. It still missed more than half the fall from the original October figure.
+              For a decision about opening another community, I’d give more weight to local orders, cancellations
+              and the cost of securing each sale than to one national forecast.
+            </p>
+          </section>
+
+          <section id="sources">
+            <h2>Sources and notes</h2>
+            <p>
+              I used the dated public releases and company filings linked above. The October construction figures reflect
+              the information available on 23 November. The historical test uses each month’s first estimate, which can differ from later revisions.
+              SAAR expresses a seasonally adjusted monthly pace as an annual rate.
+            </p>
+            <p>
+              <strong>AI assistance.</strong> I used AI tools to assemble public data, write and check Python and pandas code in Colab,
+              prepare the calculations and original write-up, and build this article and its charts.
+              I take responsibility for the analysis and conclusions.
+            </p>
+          </section>
+          <nav class="article-next" aria-label="More research">
+            <a href="../index.html#housing">← All research</a>
+            <a href="f1-bahrain-2024-fp2-race-pace.html">Predicting Formula 1 race pace →</a>
+          </nav>
+        </div>
+      </div>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <p>© <span id="year"></span> Kristofer Tsai.</p>
+    <a href="#top">Back to top</a>
+  </footer>
+  <script src="../script.js?v=20261230-research"></script>
+  <script src="../assets/reports/us-homebuilders/chart.js"></script>
+</body>
+</html>
