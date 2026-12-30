@@ -2,7 +2,14 @@
 const monthlyData = document.querySelector('#monthly-data');
 const observations = [...monthlyData.querySelectorAll('tbody tr')].map(row => {
   const [month, actual, model, baseline, age] = [...row.cells].map(cell => cell.textContent);
-  return { month, actual: Number(actual), model: Number(model), baseline: Number(baseline), age: Number(age), row };
+  return {
+    month,
+    actual: Number(actual),
+    model: Number(model),
+    baseline: Number(baseline),
+    age: Number(age),
+    row
+  };
 });
 
 const explorer = document.querySelector('#explorer');
@@ -18,19 +25,21 @@ let showErrors = false;
 let left, step, cursor, y;
 
 function showMonth(index) {
+  if (index < 0 || index > last) return;
   observations[selected].row.removeAttribute('aria-current');
-  selected = Math.max(0, Math.min(index, last));
+  selected = index;
   const { month, actual, model, baseline, row } = observations[selected];
   row.setAttribute('aria-current', 'true');
-  previous.disabled = selected === 0;
-  next.disabled = selected === last;
+  // Keep focus on the button when a keyboard user reaches either end.
+  previous.setAttribute('aria-disabled', selected === 0);
+  next.setAttribute('aria-disabled', selected === last);
   cursor.setAttribute('transform', `translate(${left + selected * step} 0)`);
   const values = showErrors ? [Math.abs(baseline - actual), Math.abs(model - actual)] : [actual, model];
   cursor.querySelectorAll('circle').forEach((point, i) => point.setAttribute('cy', y(values[i])));
 
   const comparison = showErrors
     ? `Model ${Math.abs(model - actual).toFixed(1)} · Baseline ${Math.abs(baseline - actual).toFixed(1)}`
-    : `First estimate ${actual.toLocaleString('en-GB')} · Model ${model.toLocaleString('en-GB', {minimumFractionDigits: 1})}`;
+    : `First estimate ${actual.toLocaleString('en-GB')} · Model ${model.toLocaleString('en-GB', { minimumFractionDigits: 1 })}`;
   const title = document.createElement('strong');
   title.textContent = month;
   output.replaceChildren(title, comparison);
@@ -98,16 +107,24 @@ previous.addEventListener('click', () => showMonth(selected - 1));
 next.addEventListener('click', () => showMonth(selected + 1));
 
 function inspect(event) {
-  const index = Math.round((event.clientX - plot.getBoundingClientRect().left - left) / step);
+  const x = event.clientX - plot.getBoundingClientRect().left - left;
+  const index = Math.max(0, Math.min(Math.round(x / step), last));
   if (index !== selected) showMonth(index);
 }
 
-plot.addEventListener('pointermove', inspect);
-plot.addEventListener('pointerdown', inspect);
+// Vertical touch scrolling cancels the pointer before release.
+plot.addEventListener('pointermove', event => {
+  if (event.pointerType === 'mouse') inspect(event);
+});
+plot.addEventListener('pointerup', inspect);
 plot.addEventListener('keydown', event => {
   const positions = {
-    ArrowLeft: selected - 1, ArrowDown: selected - 1, ArrowRight: selected + 1, ArrowUp: selected + 1,
-    Home: 0, End: last
+    ArrowLeft: selected - 1,
+    ArrowDown: selected - 1,
+    ArrowRight: selected + 1,
+    ArrowUp: selected + 1,
+    Home: 0,
+    End: last
   };
   if (positions[event.key] === undefined || event.altKey || event.ctrlKey || event.metaKey) return;
   event.preventDefault();
